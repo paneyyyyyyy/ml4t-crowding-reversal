@@ -242,7 +242,7 @@ def build_sequences(p: pd.DataFrame) -> tuple[np.ndarray, pd.DataFrame]:
 def lstm_trainer(seed: int = 7):
     import torch
     torch.manual_seed(seed); np.random.seed(seed)
-    torch.set_num_threads(4)
+    torch.set_num_threads(1)  # one OpenMP runtime per process: torch threads + LightGBM threads deadlock on macOS
 
     class Net(torch.nn.Module):
         def __init__(self):
