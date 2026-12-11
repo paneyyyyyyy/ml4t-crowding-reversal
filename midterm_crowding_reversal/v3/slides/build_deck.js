@@ -118,7 +118,7 @@ pres.addSection({ title: "Changes and protocol" });
   });
   s.addText("16 quarterly walk-forward folds · expanding window from 2020 · purge = label length + 1 day · nested tuning on the last 20% of each train window",
             { x: 0.6, y: 2.55, w: 12.1, h: 0.4, fontSize: 14, color: C.text1, margin: 0, isTextBox: true, objectName: "wf_note" });
-  const steps = [["Pre-register", "protocol_v3.md\ncommit b1125ef"], ["Run A + B", "2021–24 only\n18 trials logged"], ["Freeze", "setup_v3.yaml\ntag v3-frozen"],
+  const steps = [["Pre-register", "protocol_v3.md\ncommit 53ac029"], ["Run A + B", "2021–24 only\n18 trials logged"], ["Freeze", "setup_v3.yaml\ntag v3-frozen"],
                  ["Download holdout", "only after\nthe freeze"], ["Run once", "lock file\nV3_HOLDOUT.lock"]];
   steps.forEach(([h, b], i) => {
     const cx = 0.6 + i * 2.5;

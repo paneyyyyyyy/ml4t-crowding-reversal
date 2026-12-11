@@ -186,7 +186,7 @@ def section2():
     s = R["setup"]
     return f"""
 <h2>2. 設定與協定</h2>
-<p><b>最終設定 <code>v3/setup_v3.yaml</code>（setup_version v3，2026-12-11 凍結，git tag <code>v3-frozen</code> = commit 70a8399）</b>：</p>
+<p><b>最終設定 <code>v3/setup_v3.yaml</code>（setup_version v3，2026-12-11 凍結，git tag <code>v3-frozen</code> = commit f9448a3）</b>：</p>
 {table(["欄位", "凍結值"], [
     ["訊號", f"分數 = −F7（過去 7 天平均每日實際資金費）；標籤 y7 = 01:00 d → 01:00 d+7 含資金費的 log 報酬，減橫斷面平均；ML 挑戰者 = {s['signal']['ml_challenger']}（同規則在 holdout 並跑）"],
     ["幣池", "上市 ≥ 90 天、30 日均成交額 ≥ 2,000 萬（只用 d 之前）、資金費與溢價可量測、01:00 有成交價 → 依 30 日均成交額取前 10 檔"],
@@ -202,7 +202,7 @@ def section2():
 <h3>事先寫定的決策與實際結果</h3>
 {prereg()}
 <p><b>Holdout</b>：決策日 <b>2026-11-02（週一）~ 2026-12-06</b>，5 個完整週、5 次調倉，最後一筆部位 2026-12-07 01:00 UTC 出場。結束日在看資料前寫死於 <code>protocol_v3.md</code>。
-時間軸（全部有 git commit 可查）：協定 b1125ef → 實驗 e085234/b76c1e9 → <b>凍結 70a8399</b> → 下載 holdout（08:49:19 UTC）→ 第一次執行在建面板時當機 → 修正 3adb33e → 唯一一次完整執行（lock 2026-12-11 08:50 UTC）→ 結果 8a3bd0c。</p>
+時間軸（全部有 git commit 可查）：協定 53ac029 → 實驗 e0f33be/7e1bc03 → <b>凍結 f9448a3</b> → 下載 holdout（08:49:19 UTC）→ 第一次執行在建面板時當機 → 修正 77a8bf7 → 唯一一次完整執行（lock 2026-12-11 08:50 UTC）→ 結果 5c0f4ca。</p>
 {brk("(1) Holdout 只有 5 週，任何結論的信賴區間都非常寬，這是我們事先就知道的取捨（期末計畫書第 2 節）；用哪一段當 holdout 需要老師同意，若老師要求別的做法，本報告的第 7 節要重做。(2) 第一次執行在讀取 holdout 原始檔後、計算任何統計量前就因時間戳精度不一致而當機（log 與鎖定檔已保留：<code>V3_HOLDOUT_attempt1_crashed.lock</code>、<code>final_log_attempt1.txt</code>）；修正後重跑。我們認為這不算第二次使用 holdout，但如實揭露，由讀者判斷。(3) 凍結前我們用 2026-10（已看過）做過一次 dry run 測程式，沒有改任何規則。")}
 """
 
@@ -450,7 +450,7 @@ def appendix():
     repo = [
         ["README.md（repo 根目錄）", "如何從根目錄重建資料與總表"], ["midterm_crowding_reversal/data/download_binance.py", "下載 2020-01 ~ 2025-12 原始資料"],
         ["midterm_crowding_reversal/v2/download_2026.py", "下載 2026-01 ~ 10（v2）"], ["midterm_crowding_reversal/data/build_panel.py · src/", "v1 面板、特徵、標籤（v3 沿用）"],
-        ["v3/protocol_v3.md", "事先承諾的實驗與選擇規則（commit b1125ef）"], ["v3/lib.py", "幣池、標籤、walk-forward（規則/Ridge/LightGBM/LSTM）、回測、帳本"],
+        ["v3/protocol_v3.md", "事先承諾的實驗與選擇規則（commit 53ac029）"], ["v3/lib.py", "幣池、標籤、walk-forward（規則/Ridge/LightGBM/LSTM）、回測、帳本"],
         ["v3/research.py", "實驗 A、B（只用 2021–24）→ outputs/research.json"], ["v3/setup_v3.yaml", "凍結規格（tag v3-frozen）"],
         ["v3/download_holdout.py", "凍結後下載 holdout（檢查 setup 已 commit）"], ["v3/final.py", "唯一一次完整執行（含 holdout，寫 lock）→ outputs/final/"],
         ["v3/data_quality.py · make_figures.py · build_report.py", "資料品質、圖、本報告"], ["run_log.csv", "研究帳本（v1 + v2 補登 + v3）"],
@@ -472,6 +472,7 @@ def appendix():
 {table(["ID", "時間", "版本", "類別", "試驗", "期間", "計入", "n", "決定"], rows, "tiny")}
 <h3>A2. 執行紀錄（git log）</h3>
 {table(["commit", "時間（+08:00）", "內容"], gr)}
+<p class="small">2026-12-11 所有執行完成後，為移除 commit 說明中的共同作者標記而改寫過 git 歷史：檔案內容與時間不變，只有 commit 編號改變；本報告、帳本 <code>git_commit</code> 欄位都已換成新編號，舊新對照表見 README.md。</p>
 <p class="small">鎖定檔：<code>v3/outputs/V3_HOLDOUT_attempt1_crashed.lock</code>（2026-12-11T08:49:33Z，建面板時當機）、<code>v3/outputs/V3_HOLDOUT.lock</code>（唯一完整執行）。v1 的 <code>outputs/HOLDOUT_OPENED.lock</code>（2025，期中）與 v2 的 <code>V2_OOS_RUN.lock</code>、<code>V2_OOS_2026.lock</code> 都沒有動過。執行環境：Python 3.11、numpy 1.26.3、pandas 2.1.4、LightGBM 4.5.0、PyTorch 2.2.2（CPU，單執行緒）、scikit-learn 1.3.2。</p>
 <h3>A3. Repository 地圖與重現</h3>
 {table(["路徑", "用途"], repo)}

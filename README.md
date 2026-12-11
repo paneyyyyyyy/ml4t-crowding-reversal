@@ -65,7 +65,7 @@ The headline table is section 7 of the report; its numbers are under `perf`, `ic
 
 ## Research discipline
 
-- `v3/protocol_v3.md` was committed (b1125ef) before any v3 return was computed. `setup_v3.yaml` was committed and tagged (`v3-frozen`, 70a8399) before the holdout data was downloaded.
+- `v3/protocol_v3.md` was committed (53ac029) before any v3 return was computed. `setup_v3.yaml` was committed and tagged (`v3-frozen`, f9448a3) before the holdout data was downloaded.
 - The holdout was run once. A first attempt crashed while building the panel (mixed timestamp resolutions), before any statistic was computed. It is recorded in `v3/outputs/V3_HOLDOUT_attempt1_crashed.lock` and `final_log_attempt1.txt` and disclosed in report section 2.
 - Never rerun v1's `08_holdout.py` or `v2/oos_2026.py run`; their lock files record the midterm looks.
 - Known bias: the sample contains only the 19 surviving coins (no LUNA, FTT).
@@ -73,3 +73,26 @@ The headline table is section 7 of the report; its numbers are under `perf`, `ic
 ## Slides
 
 `python midterm_crowding_reversal/v3/slides/export_data.py` then `node midterm_crowding_reversal/v3/slides/build_deck.js midterm_crowding_reversal/report/final/Group7_ML4T_Final_Presentation.pptx` (needs `npm install pptxgenjs`). 12 slides, speaker notes in Chinese.
+
+## History rewrite (2026-12-11)
+
+On 2026-12-11, after all runs, the git history was rewritten only to remove co-author trailer lines from commit messages. The file contents and commit timestamps are unchanged; only the commit ids changed.
+Every reference to a commit id (README, report, slides, the `git_commit` column of `run_log.csv`) was updated to the new ids. The rows below map the ids recorded at run time to the current ones.
+
+| Old id (at run time) | New id | Commit |
+|---|---|---|
+| `feb0096` | `bb16229` | Import midterm handoff (v1 daily + v2 weekly) as the starting point for v3 |
+| `b1125ef` | `53ac029` | v3 protocol: pre-registered experiments A/B, selection rules, holdout 2026-11-02..2026-12-06 |
+| `e085234` | `e0f33be` | v3 research script (experiments A and B) |
+| `b76c1e9` | `7e1bc03` | Fix: torch single-thread to avoid OpenMP deadlock with LightGBM (bug fix, not a trial); add holdout downloader (not run) |
+| `70a8399` | `f9448a3` | FREEZE setup_v3.yaml (rule -F7, 7d label, LS top10 k=2, weekly, equal) before downloading holdout data |
+| `3adb33e` | `77a8bf7` | Bug fix in final.py: unify raw timestamp resolution (attempt 1 crashed in panel build before any statistic; recorded) |
+| `8a3bd0c` | `5c0f4ca` | v3 holdout opened once (lock 2026-12-11): results in v3/outputs/final |
+| `deeb7da` | `bf56a40` | Final report: data quality, figures, report builder, README with rebuild steps |
+| `1ce6979` | `a92e606` | Rebuild final report PDF |
+| `5981235` | `da954a9` | requirements_v3: add shap runtime deps |
+| `befc9a9` | `7f86840` | Report: fix unformatted trial count in section 5 |
+| `aa0b5a2` | `fa23734` | Final presentation: 12-slide deck built from run outputs, with speaker notes |
+| `8ade1b2` | `2c39fae` | Chinese per-slide handout PDF for the final presentation |
+| `301fc42` | `e285432` | Stop tracking report/ copies of files already in docs/ (local copies kept) |
+| `9e38c64` | `ebfbc1a` | Remove root-level duplicates of docs/ files |
