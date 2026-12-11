@@ -8,3 +8,6 @@ __pycache__/
 # old slide decks (large binaries; kept locally)
 midterm_crowding_reversal/report/*.pptx
 midterm_crowding_reversal/v3/outputs/dryrun/
+# duplicates of files kept in docs/
+midterm_crowding_reversal/report/Group7_ML4T_簡報對照講義.pdf
+midterm_crowding_reversal/report/Group7_期末策略重設計與實驗計畫.docx
