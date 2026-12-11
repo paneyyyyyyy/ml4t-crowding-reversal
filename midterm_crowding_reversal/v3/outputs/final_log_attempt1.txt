@@ -1,0 +1,28 @@
+lock written; building panel
+Traceback (most recent call last):
+  File "/Users/paney/Documents/Group7_crowding_reversal_handoff/midterm_crowding_reversal/v3/final.py", line 243, in <module>
+    main()
+  File "/Users/paney/Documents/Group7_crowding_reversal_handoff/midterm_crowding_reversal/v3/final.py", line 106, in main
+    panel = build_full_panel()
+            ^^^^^^^^^^^^^^^^^^
+  File "/Users/paney/Documents/Group7_crowding_reversal_handoff/midterm_crowding_reversal/v3/final.py", line 68, in build_full_panel
+    panel = bp.build()
+            ^^^^^^^^^^
+  File "/Users/paney/Documents/Group7_crowding_reversal_handoff/midterm_crowding_reversal/data/build_panel.py", line 39, in build
+    feats = build_features(hourly, prem, fund)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paney/Documents/Group7_crowding_reversal_handoff/midterm_crowding_reversal/src/features.py", line 54, in build_features
+    bars = daily_bars(hourly)
+           ^^^^^^^^^^^^^^^^^^
+  File "/Users/paney/Documents/Group7_crowding_reversal_handoff/midterm_crowding_reversal/src/features.py", line 18, in daily_bars
+    h = hourly.assign(day=hourly["timestamp"].dt.normalize())
+                          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paney/Documents/Group7_crowding_reversal_handoff/.venv/lib/python3.11/site-packages/pandas/core/generic.py", line 6204, in __getattr__
+    return object.__getattribute__(self, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paney/Documents/Group7_crowding_reversal_handoff/.venv/lib/python3.11/site-packages/pandas/core/accessor.py", line 224, in __get__
+    accessor_obj = self._accessor(obj)
+                   ^^^^^^^^^^^^^^^^^^^
+  File "/Users/paney/Documents/Group7_crowding_reversal_handoff/.venv/lib/python3.11/site-packages/pandas/core/indexes/accessors.py", line 608, in __new__
+    raise AttributeError("Can only use .dt accessor with datetimelike values")
+AttributeError: Can only use .dt accessor with datetimelike values. Did you mean: 'at'?

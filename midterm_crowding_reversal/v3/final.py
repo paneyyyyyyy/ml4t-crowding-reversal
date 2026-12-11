@@ -57,12 +57,15 @@ def build_full_panel() -> pd.DataFrame:
     files = ["perps_1h.parquet", "premium_index_1h.parquet", "funding_rate.parquet"]
     merged = []
     for o, f in zip(old, files):
+        o = o.assign(timestamp=o["timestamp"].astype("datetime64[ns, UTC]"))
         parts = [o]
         srcs = [lib.ROOT / "v2" / "data_2026" / "raw" / f] + ([] if DRY else [HERE / "data_holdout" / "raw" / f])
         for src in srcs:
-            d = pd.read_parquet(src); d["timestamp"] = pd.to_datetime(d["timestamp"], utc=True)
+            d = pd.read_parquet(src)
+            d["timestamp"] = pd.to_datetime(d["timestamp"], utc=True).astype("datetime64[ns, UTC]")
             prev = max(x["timestamp"].max() for x in parts)
             parts.append(d[d["timestamp"] > prev])
+        assert all(str(x["timestamp"].dtype) == "datetime64[ns, UTC]" for x in parts)
         merged.append(pd.concat(parts, ignore_index=True).sort_values(["symbol", "timestamp"]).reset_index(drop=True))
     bp.load_raw = lambda: merged
     panel = bp.build()

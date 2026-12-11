@@ -1,0 +1,51 @@
+{
+ "downloaded_utc": "2026-12-11T08:49:19+00:00",
+ "symbols": [
+  "AAVEUSDT",
+  "ADAUSDT",
+  "APTUSDT",
+  "ATOMUSDT",
+  "AVAXUSDT",
+  "BNBUSDT",
+  "BTCUSDT",
+  "COMPUSDT",
+  "DOGEUSDT",
+  "DOTUSDT",
+  "ETHUSDT",
+  "INJUSDT",
+  "LINKUSDT",
+  "MKRUSDT",
+  "NEARUSDT",
+  "SOLUSDT",
+  "SUIUSDT",
+  "UNIUSDT",
+  "XRPUSDT"
+ ],
+ "monthly": "2026-11",
+ "daily": [
+  "2026-12-01",
+  "2026-12-07"
+ ],
+ "funding_api_end": "2026-12-07 01:00:00+00:00",
+ "files": {
+  "perps_1h.parquet": {
+   "rows": 16454,
+   "symbols": 19,
+   "first": "2026-11-01 00:00:00+00:00",
+   "last": "2026-12-07 01:00:00+00:00"
+  },
+  "premium_index_1h.parquet": {
+   "rows": 15588,
+   "symbols": 18,
+   "first": "2026-11-01 00:00:00+00:00",
+   "last": "2026-12-07 01:00:00+00:00"
+  },
+  "funding_rate.parquet": {
+   "rows": 1962,
+   "symbols": 18,
+   "first": "2026-11-01 00:00:00+00:00",
+   "last": "2026-12-07 00:00:00+00:00",
+   "api_rows": 342
+  }
+ }
+}
