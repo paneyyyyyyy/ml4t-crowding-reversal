@@ -1,1 +1,130 @@
 == Experiment A, label y1
+  h=1 2021Q1 train<= 2020-12-30 n_train=1749 {"ridge": {"alpha": 1.0}, "lgbm": {"grid": 3, "iters": 100, "num_leaves": 7, "min_child_samples": 300, "feature_fraction": 1.0}, "lstm": {"epochs": 7}}
+  h=1 2021Q2 train<= 2021-03-30 n_train=3113 {"ridge": {"alpha": 1.0}, "lgbm": {"grid": 2, "iters": 141, "num_leaves": 7, "min_child_samples": 300, "feature_fraction": 0.6}, "lstm": {"epochs": 6}}
+  h=1 2021Q3 train<= 2021-06-29 n_train=4567 {"ridge": {"alpha": 1000.0}, "lgbm": {"grid": 1, "iters": 88, "num_leaves": 7, "min_child_samples": 100, "feature_fraction": 1.0}, "lstm": {"epochs": 9}}
+  h=1 2021Q4 train<= 2021-09-29 n_train=5943 {"ridge": {"alpha": 1000.0}, "lgbm": {"grid": 5, "iters": 49, "num_leaves": 15, "min_child_samples": 100, "feature_fraction": 1.0}, "lstm": {"epochs": 8}}
+  h=1 2022Q1 train<= 2021-12-30 n_train=7415 {"ridge": {"alpha": 10000.0}, "lgbm": {"grid": 5, "iters": 66, "num_leaves": 15, "min_child_samples": 100, "feature_fraction": 1.0}, "lstm": {"epochs": 6}}
+  h=1 2022Q2 train<= 2022-03-30 n_train=8824 {"ridge": {"alpha": 10000.0}, "lgbm": {"grid": 6, "iters": 31, "num_leaves": 15, "min_child_samples": 300, "feature_fraction": 0.6}, "lstm": {"epochs": 1}}
+  h=1 2022Q3 train<= 2022-06-29 n_train=10264 {"ridge": {"alpha": 1000.0}, "lgbm": {"grid": 6, "iters": 106, "num_leaves": 15, "min_child_samples": 300, "feature_fraction": 0.6}, "lstm": {"epochs": 1}}
+  h=1 2022Q4 train<= 2022-09-29 n_train=11696 {"ridge": {"alpha": 10000.0}, "lgbm": {"grid": 0, "iters": 140, "num_leaves": 7, "min_child_samples": 100, "feature_fraction": 0.6}, "lstm": {"epochs": 1}}
+  h=1 2023Q1 train<= 2022-12-30 n_train=13153 {"ridge": {"alpha": 1000.0}, "lgbm": {"grid": 4, "iters": 31, "num_leaves": 15, "min_child_samples": 100, "feature_fraction": 0.6}, "lstm": {"epochs": 1}}
+  h=1 2023Q2 train<= 2023-03-30 n_train=14687 {"ridge": {"alpha": 10000.0}, "lgbm": {"grid": 6, "iters": 61, "num_leaves": 15, "min_child_samples": 300, "feature_fraction": 0.6}, "lstm": {"epochs": 1}}
+  h=1 2023Q3 train<= 2023-06-29 n_train=16244 {"ridge": {"alpha": 1000.0}, "lgbm": {"grid": 7, "iters": 44, "num_leaves": 15, "min_child_samples": 300, "feature_fraction": 1.0}, "lstm": {"epochs": 2}}
+  h=1 2023Q4 train<= 2023-09-29 n_train=17959 {"ridge": {"alpha": 100.0}, "lgbm": {"grid": 7, "iters": 39, "num_leaves": 15, "min_child_samples": 300, "feature_fraction": 1.0}, "lstm": {"epochs": 1}}
+  h=1 2024Q1 train<= 2023-12-30 n_train=19707 {"ridge": {"alpha": 1000.0}, "lgbm": {"grid": 4, "iters": 32, "num_leaves": 15, "min_child_samples": 100, "feature_fraction": 0.6}, "lstm": {"epochs": 1}}
+  h=1 2024Q2 train<= 2024-03-30 n_train=21408 {"ridge": {"alpha": 10000.0}, "lgbm": {"grid": 5, "iters": 29, "num_leaves": 15, "min_child_samples": 100, "feature_fraction": 1.0}, "lstm": {"epochs": 2}}
+  h=1 2024Q3 train<= 2024-06-29 n_train=23091 {"ridge": {"alpha": 10000.0}, "lgbm": {"grid": 7, "iters": 26, "num_leaves": 15, "min_child_samples": 300, "feature_fraction": 1.0}, "lstm": {"epochs": 2}}
+  h=1 2024Q4 train<= 2024-09-29 n_train=24777 {"ridge": {"alpha": 10000.0}, "lgbm": {"grid": 6, "iters": 15, "num_leaves": 15, "min_child_samples": 300, "feature_fraction": 0.6}, "lstm": {"epochs": 10}}
+{"rule": 0.0399, "ridge": 0.0356, "lgbm": 0.0625, "lstm": 0.0421} adopted lgbm
+== Experiment A, label y7
+  h=7 2021Q1 train<= 2020-12-24 n_train=1689 {"ridge": {"alpha": 10.0}, "lgbm": {"grid": 2, "iters": 272, "num_leaves": 7, "min_child_samples": 300, "feature_fraction": 0.6}, "lstm": {"epochs": 1}}
+  h=7 2021Q2 train<= 2021-03-24 n_train=3017 {"ridge": {"alpha": 10000.0}, "lgbm": {"grid": 2, "iters": 14, "num_leaves": 7, "min_child_samples": 300, "feature_fraction": 0.6}, "lstm": {"epochs": 12}}
+  h=7 2021Q3 train<= 2021-06-23 n_train=4471 {"ridge": {"alpha": 10000.0}, "lgbm": {"grid": 5, "iters": 112, "num_leaves": 15, "min_child_samples": 100, "feature_fraction": 1.0}, "lstm": {"epochs": 8}}
+  h=7 2021Q4 train<= 2021-09-23 n_train=5847 {"ridge": {"alpha": 10000.0}, "lgbm": {"grid": 3, "iters": 21, "num_leaves": 7, "min_child_samples": 300, "feature_fraction": 1.0}, "lstm": {"epochs": 9}}
+  h=7 2022Q1 train<= 2021-12-24 n_train=7319 {"ridge": {"alpha": 10000.0}, "lgbm": {"grid": 2, "iters": 34, "num_leaves": 7, "min_child_samples": 300, "feature_fraction": 0.6}, "lstm": {"epochs": 12}}
+  h=7 2022Q2 train<= 2022-03-24 n_train=8704 {"ridge": {"alpha": 10000.0}, "lgbm": {"grid": 5, "iters": 10, "num_leaves": 15, "min_child_samples": 100, "feature_fraction": 1.0}, "lstm": {"epochs": 1}}
+  h=7 2022Q3 train<= 2022-06-23 n_train=10120 {"ridge": {"alpha": 10000.0}, "lgbm": {"grid": 0, "iters": 67, "num_leaves": 7, "min_child_samples": 100, "feature_fraction": 0.6}, "lstm": {"epochs": 2}}
+  h=7 2022Q4 train<= 2022-09-23 n_train=11558 {"ridge": {"alpha": 10000.0}, "lgbm": {"grid": 0, "iters": 57, "num_leaves": 7, "min_child_samples": 100, "feature_fraction": 0.6}, "lstm": {"epochs": 5}}
+  h=7 2023Q1 train<= 2022-12-24 n_train=13021 {"ridge": {"alpha": 10000.0}, "lgbm": {"grid": 5, "iters": 10, "num_leaves": 15, "min_child_samples": 100, "feature_fraction": 1.0}, "lstm": {"epochs": 11}}
+  h=7 2023Q2 train<= 2023-03-24 n_train=14531 {"ridge": {"alpha": 10000.0}, "lgbm": {"grid": 7, "iters": 28, "num_leaves": 15, "min_child_samples": 300, "feature_fraction": 1.0}, "lstm": {"epochs": 3}}
+  h=7 2023Q3 train<= 2023-06-23 n_train=16090 {"ridge": {"alpha": 1.0}, "lgbm": {"grid": 6, "iters": 64, "num_leaves": 15, "min_child_samples": 300, "feature_fraction": 0.6}, "lstm": {"epochs": 7}}
+  h=7 2023Q4 train<= 2023-09-23 n_train=17797 {"ridge": {"alpha": 0.001}, "lgbm": {"grid": 0, "iters": 17, "num_leaves": 7, "min_child_samples": 100, "feature_fraction": 0.6}, "lstm": {"epochs": 9}}
+  h=7 2024Q1 train<= 2023-12-24 n_train=19545 {"ridge": {"alpha": 0.001}, "lgbm": {"grid": 7, "iters": 15, "num_leaves": 15, "min_child_samples": 300, "feature_fraction": 1.0}, "lstm": {"epochs": 7}}
+  h=7 2024Q2 train<= 2024-03-24 n_train=21246 {"ridge": {"alpha": 10000.0}, "lgbm": {"grid": 1, "iters": 10, "num_leaves": 7, "min_child_samples": 100, "feature_fraction": 1.0}, "lstm": {"epochs": 2}}
+  h=7 2024Q3 train<= 2024-06-23 n_train=22935 {"ridge": {"alpha": 10000.0}, "lgbm": {"grid": 5, "iters": 22, "num_leaves": 15, "min_child_samples": 100, "feature_fraction": 1.0}, "lstm": {"epochs": 1}}
+  h=7 2024Q4 train<= 2024-09-23 n_train=24621 {"ridge": {"alpha": 10000.0}, "lgbm": {"grid": 5, "iters": 17, "num_leaves": 15, "min_child_samples": 100, "feature_fraction": 1.0}, "lstm": {"epochs": 1}}
+{"rule": 0.0576, "ridge": 0.0584, "lgbm": 0.0638, "lstm": 0.0293} adopted rule
+== B1_direction
+  LS       net SR +0.95  halves +1.11/+0.74  gross +1.04  TO 35x  BE 93bp
+  LO       net SR +0.93  halves +0.58/+1.49  gross +0.95  TO 29x  BE 282bp
+  SO       net SR -0.23  halves +0.24/-0.99  gross -0.20  TO 43x  BE -44bp
+  SH       net SR +0.15  halves +0.17/+0.13  gross +0.20  TO 20x  BE 33bp
+  -> pick LS
+== B2_universe
+  u_all    net SR +0.90  halves +1.21/+0.51  gross +1.02  TO 37x  BE 89bp
+  u100     net SR +0.95  halves +1.11/+0.74  gross +1.04  TO 35x  BE 93bp
+  top10    net SR +1.25  halves +1.26/+1.26  gross +1.33  TO 35x  BE 132bp
+  -> pick top10
+== B3_holding
+  daily    net SR -1.02  halves +0.01/-2.29  gross -0.36  TO 334x  BE -4bp
+  weekly   net SR +1.63  halves +1.54/+1.82  gross +1.75  TO 55x  BE 115bp
+  band     net SR +1.25  halves +1.26/+1.26  gross +1.33  TO 35x  BE 132bp
+  -> pick weekly
+== B4_weighting
+  equal    net SR +1.63  halves +1.54/+1.82  gross +1.75  TO 55x  BE 115bp
+  inv_vol  net SR +1.60  halves +1.50/+1.82  gross +1.74  TO 58x  BE 99bp
+  -> pick equal
+{
+ "config": {
+  "direction": "LS",
+  "universe": "top10",
+  "holding": "weekly",
+  "weighting": "equal"
+ },
+ "name": "LS-top10-weekly-equal",
+ "perf": {
+  "net_sharpe": 1.628538120482393,
+  "net_lo": 0.13440732147773726,
+  "net_hi": 3.1226689194870487,
+  "gross_sharpe": 1.746238163936798,
+  "ann_net": 0.5918855358795574,
+  "ann_gross": 0.634846668276797,
+  "vol": 0.36344592026143885,
+  "max_dd": -0.32973425962052216,
+  "total_net": 7.1896909981338695,
+  "days": 1461,
+  "ann_cost": 0.04296113239723949,
+  "ann_turnover": 55.239521331604145,
+  "breakeven_bps": 114.92617114941991,
+  "avg_cost_bps": 7.77724559547553,
+  "ann_long": 0.5724684725820492,
+  "ann_short": 0.0623781956947477,
+  "ann_price": 0.534898566564777,
+  "ann_funding": 0.10002711709221263,
+  "days_in_market": 0.997946611909651,
+  "h1_sharpe": 1.5372631386323858,
+  "h2_sharpe": 1.8168174781694282,
+  "score": "s7",
+  "by_year": {
+   "2021": 2.0514898934701207,
+   "2022": 0.7782653804326516,
+   "2023": 1.3359494581613043,
+   "2024": 2.356771653228768
+  }
+ },
+ "overlay": {
+  "net_sharpe": 1.2260278703917786,
+  "net_lo": -0.0705285308666912,
+  "net_hi": 2.5225842716502482,
+  "gross_sharpe": 1.420009268082203,
+  "ann_net": 0.2230110361101844,
+  "ann_gross": 0.2580930070584953,
+  "vol": 0.18189719948121646,
+  "max_dd": -0.2583186144800981,
+  "total_net": 1.284500594461989,
+  "days": 1461,
+  "ann_cost": 0.035081970948310955,
+  "ann_turnover": 44.92092517505886,
+  "breakeven_bps": 57.45496248189353,
+  "avg_cost_bps": 7.809716921812036,
+  "ann_long": 0.2372014610223316,
+  "ann_short": 0.020891546036163788,
+  "ann_price": 0.2117785966147172,
+  "ann_funding": 0.04639342582397087,
+  "days_in_market": 0.997946611909651
+ },
+ "dsr": {
+  "dsr": 0.18766389972306474,
+  "sr_ann": 1.628538120482393,
+  "sr0_ann": 2.078768264739982,
+  "n_trials": 61,
+  "sr_std_ann": 0.8840119035801737
+ },
+ "n_trials_ledger": 61,
+ "n_portfolio_candidates": 9,
+ "beta": {
+  "beta": -0.018077883884089544,
+  "lo": -0.051212989215370985,
+  "hi": 0.015057221447191894
+ }
+}

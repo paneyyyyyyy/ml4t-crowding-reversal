@@ -1,0 +1,58 @@
+# v3 trading setup — FROZEN before any holdout (2026-11-02 .. 2026-12-06) data was downloaded or viewed.
+# Every value below was chosen by the pre-registered rules in protocol_v3.md using 2021-01-01 .. 2024-12-31 only
+# (v3/outputs/research.json, run_log.csv R014-R031). No change after the freeze commit.
+
+setup_version: v3
+frozen_at: "2026-12-11"
+supersedes: [v1 (setup.yaml, 2026-10-26), v2 (v2/protocol_v2.md, 2026-11-03)]
+protocol: midterm_crowding_reversal/v3/protocol_v3.md
+
+data:
+  raw: [data/crypto/market/*.parquet (2020-01..2025-12), v2/data_2026/raw/*.parquet (2026-01..10),
+        v3/data_holdout/raw/*.parquet (2026-11-01..2026-12-07 01:00, downloaded only after this freeze)]
+  panel_builder: midterm_crowding_reversal/data/build_panel.py (v1, unchanged)
+  symbols: 19 Binance USDT-M perpetuals of v1 (survivors only; MKRUSDT has no 2026 data and drops out by rule)
+
+signal:
+  label_days: 7                   # y7: 01:00 d -> 01:00 d+7, funding included, cross-sectionally demeaned
+  model: rule                     # score = -F7 (minus the 7-day mean daily funding); ladder kept the rule
+  ml_challenger: lgbm             # highest validation IC among ML models at 7 days; run on the holdout under identical rules
+  ladder_result: {ridge_vs_rule: "d_ic +0.001, CI [-0.043, +0.045]", lgbm_vs_rule: "d_ic +0.006, CI [-0.040, +0.052]",
+                  lstm_vs_rule: "d_ic -0.028, CI [-0.074, +0.017]"}
+  ml_recipe: "walk-forward, expanding from 2020-01-01, purge 7+1 days, nested inner validation = last 20% of train;
+              LightGBM l1, max_depth 3, lr 0.03, 8-point grid, early stopping 50 (protocol section 3)"
+  holdout_fold: "train on decision dates <= 2026-10-25 (labels end before 2026-11-02 01:00)"
+
+portfolio:
+  direction: LS                   # long the 2 highest scores (least crowded), short the 2 lowest (most crowded)
+  universe: top10                 # U_ALL ranked by 30-day ADV (data < d), top 10
+  k_per_side: 2
+  holding: weekly                 # every Monday 01:00 UTC, full rebalance to target; weights drift in between
+  weighting: equal                # 0.25 per name, gross 1.0, dollar neutral
+  tie_break: "score descending, then symbol ascending"
+  min_names: 6                    # flat if fewer than 2k+2 eligible names
+  costs_bps_per_side: {adv_ge_300m: 7, adv_100m_300m: 10, adv_lt_100m: 15}
+  funding: actual settlements while held
+
+risk_overlay_reported_not_deployed: {vol_target: 0.20, drawdown_halve: 0.10, drawdown_stop: 0.15}
+
+validation_2021_2024:
+  net_sharpe: 1.63
+  net_sharpe_ci: [0.13, 3.12]
+  halves: {"2021-22": 1.54, "2023-24": 1.82}
+  max_drawdown: -0.33
+  annual_turnover: 55
+  breakeven_bps_per_side: 115
+  deflated_sharpe: {value: 0.19, n_trials: 61}
+
+holdout:
+  decision_dates: ["2026-11-02", "2026-12-06"]
+  last_exit: "2026-12-07 01:00 UTC"
+  weekly_rebalances: ["2026-11-02", "2026-11-09", "2026-11-16", "2026-11-23", "2026-11-30"]
+  run_once: midterm_crowding_reversal/v3/final.py (writes v3/outputs/V3_HOLDOUT.lock first)
+  benchmarks: [rule baseline = this setup (model is the rule), ML challenger lgbm, equal-weight U_ALL long weekly, BTC buy-and-hold]
+  ic_primary: "Monday Spearman IC of score vs y7 (5 weeks), Newey-West 95% CI"
+  ic_secondary: "daily-decision 7-day IC (overlapping), Newey-West lags 7"
+
+go_rule: [holdout IC CI lower bound > 0, holdout net Sharpe > 0, validation DSR (ledger trials) > 0.5]
+outcome_types: [holds, decays, flips sign, never resolves, dies after costs]   # protocol section 7
