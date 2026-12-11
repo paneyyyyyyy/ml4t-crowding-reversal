@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# raw and processed data are rebuilt by the download scripts (see README.md)
+*.parquet
+*.zip
+# old slide decks (large binaries; kept locally)
+midterm_crowding_reversal/report/*.pptx

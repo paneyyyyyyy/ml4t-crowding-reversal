@@ -1,0 +1,53 @@
+{
+ "source": "https://data.binance.vision/data/futures/um/monthly",
+ "downloaded_utc": "2026-11-03T10:09:54+00:00",
+ "months": [
+  "2026-01",
+  "2026-10"
+ ],
+ "files": {
+  "perps_1h.parquet": {
+   "rows": 138168,
+   "symbols": 19,
+   "first": "2026-01-01 00:00:00+00:00",
+   "last": "2026-10-31 23:00:00+00:00",
+   "missing": []
+  },
+  "premium_index_1h.parquet": {
+   "rows": 130032,
+   "symbols": 18,
+   "first": "2026-01-01 00:00:00+00:00",
+   "last": "2026-10-31 23:00:00+00:00",
+   "missing": [
+    "MKRUSDT 2026-01",
+    "MKRUSDT 2026-02",
+    "MKRUSDT 2026-03",
+    "MKRUSDT 2026-04",
+    "MKRUSDT 2026-05",
+    "MKRUSDT 2026-06",
+    "MKRUSDT 2026-07",
+    "MKRUSDT 2026-08",
+    "MKRUSDT 2026-09",
+    "MKRUSDT 2026-10"
+   ]
+  },
+  "funding_rate.parquet": {
+   "rows": 16416,
+   "symbols": 18,
+   "first": "2026-01-01 00:00:00+00:00",
+   "last": "2026-10-31 16:00:00+00:00",
+   "missing": [
+    "MKRUSDT 2026-01",
+    "MKRUSDT 2026-02",
+    "MKRUSDT 2026-03",
+    "MKRUSDT 2026-04",
+    "MKRUSDT 2026-05",
+    "MKRUSDT 2026-06",
+    "MKRUSDT 2026-07",
+    "MKRUSDT 2026-08",
+    "MKRUSDT 2026-09",
+    "MKRUSDT 2026-10"
+   ]
+  }
+ }
+}

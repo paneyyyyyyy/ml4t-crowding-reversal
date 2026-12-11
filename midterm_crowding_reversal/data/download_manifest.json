@@ -1,0 +1,52 @@
+{
+  "source": "https://data.binance.vision/data/futures/um/monthly",
+  "downloaded_utc": "2026-10-26T09:07:53+00:00",
+  "symbols": [
+    "AAVEUSDT",
+    "ADAUSDT",
+    "APTUSDT",
+    "ATOMUSDT",
+    "AVAXUSDT",
+    "BNBUSDT",
+    "BTCUSDT",
+    "COMPUSDT",
+    "DOGEUSDT",
+    "DOTUSDT",
+    "ETHUSDT",
+    "INJUSDT",
+    "LINKUSDT",
+    "MKRUSDT",
+    "NEARUSDT",
+    "SOLUSDT",
+    "SUIUSDT",
+    "UNIUSDT",
+    "XRPUSDT"
+  ],
+  "months": [
+    "2020-01",
+    "2025-12"
+  ],
+  "files": {
+    "perps_1h.parquet": {
+      "rows": 866484,
+      "symbols": 19,
+      "first": "2020-01-01 00:00:00+00:00",
+      "last": "2025-12-31 23:00:00+00:00",
+      "unlisted_months": 173
+    },
+    "premium_index_1h.parquet": {
+      "rows": 862639,
+      "symbols": 19,
+      "first": "2020-01-01 00:00:00+00:00",
+      "last": "2025-12-31 23:00:00+00:00",
+      "unlisted_months": 175
+    },
+    "funding_rate.parquet": {
+      "rows": 108157,
+      "symbols": 19,
+      "first": "2020-01-01 00:00:00+00:00",
+      "last": "2025-12-31 16:00:00+00:00",
+      "unlisted_months": 176
+    }
+  }
+}

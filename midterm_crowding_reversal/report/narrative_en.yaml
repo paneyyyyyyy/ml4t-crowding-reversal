@@ -1,0 +1,50 @@
+# English interpretation paragraphs for build_report_en.py (translation of narrative.yaml, 2026-10-27).
+download_date: 2026-10-26 09:07 UTC (data.binance.vision monthly files; manifest in data/download_manifest.json)
+headline: >-
+  The crowding signal is real as a <i>ranking</i>: the rule (short the coins with the highest funding z-score) has a daily IC of +0.027
+  with a CI that excludes 0, positive in 15 of 16 folds; Ridge and LightGBM are each significantly better (LightGBM IC +0.059
+  [+0.045, +0.074]), so LightGBM is adopted under the pre-registered escalation rule. But once the score is turned into a
+  "long 3 / short 3, rebalanced daily" book, LightGBM's gross Sharpe is only 0.27 and its breakeven cost is 3.5 bp/side, below the
+  assumed 7 bp; the net Sharpe after costs is −0.27. <b>Falsification condition ② holds, so per protocol we stop and do not recommend
+  going live.</b> The 2025 holdout was opened exactly once after the spec freeze (2026-10-27): the IC is still positive and significant
+  (+0.031 [+0.005, +0.057]), but the portfolio's net Sharpe is −1.96 and the full-year return is −40%, so the confirmatory test fails,
+  consistent with the validation verdict: <b>the signal exists, but this "score → position" approach does not make money.</b>
+pattern: >-
+  Decay: the IC falls from +0.059 in validation to +0.031 in the holdout (still significant), but the portfolio was positive only
+  before costs even in validation, and in the holdout even the gross Sharpe turns negative (−0.83). The model with the strongest IC
+  has the worst gross return, so the problem lies in the "score → position" step, not only in costs.
+features_comment: >-
+  All three funding/premium features (funding_z_30d, funding_last, premium_mean_1d) point in the direction the mechanism predicts
+  (the more crowded, the worse the next-day relative return); their IC barely changes after removing BTC beta, and keeps the same sign in
+  all three BTC-volatility regimes. However, the two largest |IC| values belong to the state variables rvol_7d (negative) and
+  corr_btc_30d (positive), whose IC barely changes when shifted back 21 days (placebo gate fails). They capture slow-moving coin
+  characteristics (large-cap, low-volatility coins beat the median more often), not a short-term crowding signal. No feature passes
+  all five gates; every one is REVISE or STOP, as the lecture notes anticipated.
+shap_comment: >-
+  LightGBM relies most on corr_btc_30d (the more a coin moves with BTC, the better its prediction), followed by rev_1d (short-term
+  reversal, negative direction, consistent with the over-reaction hypothesis) and rvol_7d (higher volatility, worse prediction). All
+  three crowding features have the expected sign (funding_z_30d −0.65, funding_last −0.72, premium_mean_1d −0.67) but rank mid-table in
+  importance. The surprise is that the model mainly learned a slow-moving structure of "long BTC/ETH, short high-volatility altcoins".
+  That raises the ranking IC, but during the 2023–2024 altcoin rallies the short leg was wiped out by a handful of explosive days,
+  which is exactly why the IC is high while the backtest is poor. SHAP describes the model only; it does not imply causation.
+strategy_comment: >-
+  The stop-loss ladder reached "stop" as early as April 2021, and the base strategy never regained its previous high, so the overlay
+  version is flat most of the time: its drawdown is smaller because it is not trading, not because risk control rescued the strategy
+  (an overlay can improve a strategy, it cannot rescue one).
+diagnosis: >-
+  The signal gate passes; the failure is at the portfolio and cost gates. (1) The ranking IC comes mainly from slow-moving
+  "low volatility / high BTC correlation" traits. Long 3 / short 3 takes only the two extremes, so the short leg concentrates in the
+  most volatile coins, whose return distribution has a fat right tail; a few explosive days cancel out the IC. (2) The book is turned
+  over almost completely every day (annual turnover about 390×), so the 3.5 bp/side breakeven falls in the "hard floor" zone.
+  (3) Regime slices show that crowding reversal works only when BTC volatility is high (Sharpe 1.47 in up-trends, 2.22 in
+  down-trends), which matches the mechanism that reversals need liquidation cascades; in calm markets crowding can persist.
+  Ridge (net Sharpe 0.98) backtests better than LightGBM, but it is not the model the protocol selected; switching to it after the
+  fact would be picking results on the validation period, so it is recorded as an observation only and not adopted. The holdout
+  confirms this: the simplest rule had a gross Sharpe of 1.48 in 2025 (−0.13 after costs), while LightGBM's gross Sharpe was −0.83,
+  so the extra "slow-moving traits" the model learned did not merely fail to help in 2025, they actively hurt. This is an observation
+  and is not used to re-select the model.
+next_step: >-
+  Do exactly one thing: write setup v2 adding the "market-regime switch" from the proposal, i.e. trade only when BTC 30-day volatility
+  is in the top tercile of the expanding window (using data through t−1 only) and stay flat otherwise; the model and every other
+  setting stay unchanged. The switch was chosen after seeing the validation regime slices, so it is logged as trial #30 in the
+  ledger; because 2021–2024 and 2025 have both been seen, <b>it can only be tested once, on new data from 2026-01 onward</b>.

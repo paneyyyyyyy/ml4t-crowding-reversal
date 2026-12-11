@@ -1,0 +1,16 @@
+# Versions actually used (Anaconda base, Python 3.11.7)
+numpy==1.26.3
+pandas==2.1.4
+scipy==1.11.4
+statsmodels==0.14.0
+scikit-learn==1.2.2
+lightgbm==4.5.0      # 4.7 crashes with numpy 1.26 on Windows
+shap==0.46.0
+polars==1.9.0        # only for the Ch.02 PITValidator
+pyarrow==11.0.0
+matplotlib==3.8.0
+plotly==5.9.0
+streamlit==1.45.1
+pyyaml==6.0.1
+requests==2.33.1
+pywin32              # Word export in build_report.py (optional)
