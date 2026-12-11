@@ -7,3 +7,4 @@ __pycache__/
 *.zip
 # old slide decks (large binaries; kept locally)
 midterm_crowding_reversal/report/*.pptx
+midterm_crowding_reversal/v3/outputs/dryrun/

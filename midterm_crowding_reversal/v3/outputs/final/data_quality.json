@@ -1,0 +1,150 @@
+{
+ "2020-01..2025-12": {
+  "rows_klines": 866484,
+  "rows_premium": 862639,
+  "rows_funding": 108157,
+  "symbols": 19,
+  "dup_klines": 0,
+  "dup_premium": 0,
+  "dup_funding": 0,
+  "ohlc_violations": 0,
+  "non_positive": 0,
+  "missing_hourly_bars": {
+   "MKRUSDT": 120,
+   "NEARUSDT": 120,
+   "SOLUSDT": 120,
+   "XRPUSDT": 120
+  },
+  "zero_volume_symbols": [],
+  "funding_symbols": 19,
+  "funding_interval_counts": {
+   "8": 108056,
+   "2": 99,
+   "4": 2
+  }
+ },
+ "2026-01..2026-10": {
+  "rows_klines": 138168,
+  "rows_premium": 130032,
+  "rows_funding": 16416,
+  "symbols": 19,
+  "dup_klines": 0,
+  "dup_premium": 0,
+  "dup_funding": 0,
+  "ohlc_violations": 0,
+  "non_positive": 0,
+  "missing_hourly_bars": {
+   "AAVEUSDT": 24,
+   "ADAUSDT": 24,
+   "APTUSDT": 24,
+   "ATOMUSDT": 24,
+   "AVAXUSDT": 24,
+   "BNBUSDT": 24,
+   "BTCUSDT": 24,
+   "COMPUSDT": 24,
+   "DOGEUSDT": 24,
+   "DOTUSDT": 24,
+   "ETHUSDT": 24,
+   "INJUSDT": 24,
+   "LINKUSDT": 24,
+   "MKRUSDT": 24,
+   "NEARUSDT": 24,
+   "SOLUSDT": 24,
+   "SUIUSDT": 24,
+   "UNIUSDT": 24,
+   "XRPUSDT": 24
+  },
+  "zero_volume_symbols": [
+   "MKRUSDT"
+  ],
+  "funding_symbols": 18,
+  "funding_interval_counts": {
+   "8": 16416
+  }
+ },
+ "holdout 2026-11-01..2026-12-07 01:00": {
+  "rows_klines": 16454,
+  "rows_premium": 15588,
+  "rows_funding": 1962,
+  "symbols": 19,
+  "dup_klines": 0,
+  "dup_premium": 0,
+  "dup_funding": 0,
+  "ohlc_violations": 0,
+  "non_positive": 0,
+  "missing_hourly_bars": {},
+  "zero_volume_symbols": [
+   "MKRUSDT"
+  ],
+  "funding_symbols": 18,
+  "funding_interval_counts": {
+   "8": 1962
+  }
+ },
+ "pit": {
+  "rows": 42550,
+  "available_after_decision": 0,
+  "max_funding_delay_h": 16.0,
+  "min_funding_delay_h": 0.0
+ },
+ "universe_per_day": {
+  "val": {
+   "u_all": 16.924024640657084,
+   "u100": 13.477754962354553,
+   "top10": 9.958932238193018
+  },
+  "y2025": {
+   "u_all": 18.268493150684932,
+   "u100": 14.92054794520548,
+   "top10": 10.0
+  },
+  "y2026": {
+   "u_all": 16.25082508250825,
+   "u100": 11.108910891089108,
+   "top10": 9.933993399339935
+  },
+  "holdout": {
+   "u_all": 16.285714285714285,
+   "u100": 12.342857142857143,
+   "top10": 10.0
+  }
+ },
+ "holdout_panel": {
+  "days": 35,
+  "rows": 665,
+  "missing_exec": 0,
+  "top10_names": [
+   "ADAUSDT",
+   "BNBUSDT",
+   "BTCUSDT",
+   "DOGEUSDT",
+   "ETHUSDT",
+   "NEARUSDT",
+   "SOLUSDT",
+   "SUIUSDT",
+   "UNIUSDT",
+   "XRPUSDT"
+  ],
+  "settlements_per_day": {
+   "AAVEUSDT": 3.0,
+   "ADAUSDT": 3.0,
+   "APTUSDT": 3.0,
+   "ATOMUSDT": 3.0,
+   "AVAXUSDT": 3.0,
+   "BNBUSDT": 3.0,
+   "BTCUSDT": 3.0,
+   "COMPUSDT": 3.0,
+   "DOGEUSDT": 3.0,
+   "DOTUSDT": 3.0,
+   "ETHUSDT": 3.0,
+   "INJUSDT": 3.0,
+   "LINKUSDT": 3.0,
+   "MKRUSDT": NaN,
+   "NEARUSDT": 3.0,
+   "SOLUSDT": 3.0,
+   "SUIUSDT": 3.0,
+   "UNIUSDT": 3.0,
+   "XRPUSDT": 3.0
+  }
+ }
+}
