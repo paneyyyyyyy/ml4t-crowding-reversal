@@ -69,3 +69,7 @@ The headline table is section 7 of the report; its numbers are under `perf`, `ic
 - The holdout was run once. A first attempt crashed while building the panel (mixed timestamp resolutions), before any statistic was computed. It is recorded in `v3/outputs/V3_HOLDOUT_attempt1_crashed.lock` and `final_log_attempt1.txt` and disclosed in report section 2.
 - Never rerun v1's `08_holdout.py` or `v2/oos_2026.py run`; their lock files record the midterm looks.
 - Known bias: the sample contains only the 19 surviving coins (no LUNA, FTT).
+
+## Slides
+
+`python midterm_crowding_reversal/v3/slides/export_data.py` then `node midterm_crowding_reversal/v3/slides/build_deck.js midterm_crowding_reversal/report/final/Group7_ML4T_Final_Presentation.pptx` (needs `npm install pptxgenjs`). 12 slides, speaker notes in Chinese.
