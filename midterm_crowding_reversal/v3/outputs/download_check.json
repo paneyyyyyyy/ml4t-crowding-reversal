@@ -1,0 +1,125 @@
+{
+ "window": "2026-10-29..2026-10-31 (already seen in v2's 2026 out-of-sample run)",
+ "method_new": "daily archives (klines, premium) + REST API (funding), as used for the holdout",
+ "method_reference": "monthly archives downloaded 2026-11-03 (v2/data_2026/raw)",
+ "klines": {
+  "rows_new": 1368,
+  "rows_monthly": 1368,
+  "matched": 1368,
+  "only_new": 0,
+  "only_monthly": 0,
+  "max_abs_diff": {
+   "open": 0.0,
+   "high": 0.0,
+   "low": 0.0,
+   "close": 0.0,
+   "volume": 0.0,
+   "quote_volume": 0.0
+  },
+  "symbols": 19
+ },
+ "premium": {
+  "rows_new": 1296,
+  "rows_monthly": 864,
+  "matched": 864,
+  "only_new": 432,
+  "only_monthly": 0,
+  "max_abs_diff": {
+   "premium_index_open": 0.0,
+   "premium_index_high": 0.0,
+   "premium_index_low": 0.0,
+   "premium_index_close": 0.0
+  },
+  "symbols": 18
+ },
+ "funding": {
+  "rows_new": 162,
+  "rows_monthly": 162,
+  "matched": 162,
+  "only_new": 0,
+  "only_monthly": 0,
+  "max_abs_diff": {
+   "funding_rate": 0.0
+  },
+  "symbols": 18
+ },
+ "overlap_identical": true,
+ "monthly_gaps_2026": {
+  "perps_1h": [
+   "2026-10-28"
+  ],
+  "premium_index_1h": [
+   "2026-06-29",
+   "2026-10-28",
+   "2026-10-29"
+  ],
+  "funding_rate": []
+ },
+ "holdout_inputs_with_gap_filled": [
+  {
+   "monday": "2026-11-02",
+   "top10_same": true,
+   "positions_same": true,
+   "long": [
+    "BNBUSDT",
+    "ETHUSDT"
+   ],
+   "short": [
+    "BTCUSDT",
+    "XRPUSDT"
+   ]
+  },
+  {
+   "monday": "2026-11-09",
+   "top10_same": true,
+   "positions_same": true,
+   "long": [
+    "BNBUSDT",
+    "ETHUSDT"
+   ],
+   "short": [
+    "NEARUSDT",
+    "XRPUSDT"
+   ]
+  },
+  {
+   "monday": "2026-11-16",
+   "top10_same": true,
+   "positions_same": true,
+   "long": [
+    "ADAUSDT",
+    "SUIUSDT"
+   ],
+   "short": [
+    "BTCUSDT",
+    "NEARUSDT"
+   ]
+  },
+  {
+   "monday": "2026-11-23",
+   "top10_same": true,
+   "positions_same": true,
+   "long": [
+    "ADAUSDT",
+    "SOLUSDT"
+   ],
+   "short": [
+    "BTCUSDT",
+    "NEARUSDT"
+   ]
+  },
+  {
+   "monday": "2026-11-30",
+   "top10_same": true,
+   "positions_same": true,
+   "long": [
+    "ADAUSDT",
+    "BNBUSDT"
+   ],
+   "short": [
+    "BTCUSDT",
+    "UNIUSDT"
+   ]
+  }
+ ]
+}

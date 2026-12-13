@@ -26,6 +26,7 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 R = json.loads((F / "final.json").read_text(encoding="utf-8"))
 RJ = json.loads((OUT / "research.json").read_text(encoding="utf-8"))
 AB = json.loads((OUT / "ablation.json").read_text(encoding="utf-8"))
+DC = json.loads((OUT / "download_check.json").read_text(encoding="utf-8"))
 DQ = json.loads((F / "data_quality.json").read_text(encoding="utf-8"))
 LEDGER = pd.read_csv(ROOT / "run_log.csv")
 P, IC, RK, OV, DSR, CS = R["perf"], R["ic"], R["risk"], R["overlay"], R["dsr"], R["cost_sweep"]
@@ -230,8 +231,12 @@ def section3():
 <li><b>標籤與成交</b>：標籤與回測都用 01:00 UTC 開盤價進出、持有期內實際結算的資金費；7 天標籤 d 的最後一個價格是 d+7 01:00，訓練集以 purge 8 天確保不碰到驗證期。</li>
 <li><b>Holdout 隔離</b>：研究程式讀的面板只到 2024-12-31（<code>lib.load_research()</code> 斷言）；holdout 原始檔在凍結 commit 後才下載，<code>final.py</code> 先寫鎖定檔再讀。</li>
 </ul>
-<p><b>資料品質摘要</b>：三段原始檔皆無重複、無 OHLC 違規；2020–25 有 4 檔各缺 120 根 1h 棒、2026/01–10 每檔缺 24 根（同一天的交易所維護），缺棒當天該幣不交易。資金費每 8 小時結算為主，SOL 曾有 2 小時結算（99 筆），持有期資金費一律加總實際筆數。平均每天可交易幣數：U_ALL {up['val']['u_all']:.1f}（驗證）／{up['holdout']['u_all']:.1f}（holdout），前 10 檔在 holdout 每天都滿 10 檔（{', '.join(s.replace('USDT', '') for s in q['holdout_panel']['top10_names'])}）。</p>
-{brk("(1) 倖存者偏差：2021–24 驗證期的多頭腿（低資金費的幣）報酬可能被高估，因為下市的失敗幣不在樣本裡。(2) 12/01–12/07 的資金費來自 REST API 而不是資料庫月檔，兩者格式不同（我們從時間差推回結算間隔），若交易所日後修正歷史值，holdout 最後一週的資金費可能有極小差異。(3) 30 日均成交額用交易所回報的 quote volume，若有洗量，成本分級會偏樂觀。")}
+<p><b>Holdout 下載方式的交叉比對（附錄 A7）</b>：holdout 的 12 月資料改用日檔和 REST API 取得，所以我們在已看過的 2026-10-29 ~ 31 上，用同樣方法重抓一次，和 11/03 下載的月檔逐筆比對。
+兩者都有的列完全一致：K 線 {DC['klines']['matched']:,} 列、溢價 {DC['premium']['matched']:,} 列、資金費 {DC['funding']['matched']:,} 筆，最大差距都是 0。
+比對時也發現，11/03 下載的 2026 月檔有整天缺漏：K 線缺 {", ".join(DC['monthly_gaps_2026']['perps_1h'])}，溢價缺 {", ".join(DC['monthly_gaps_2026']['premium_index_1h'])}（Binance 當時的月檔尚不完整；10 月的兩天現在已補上，06-29 的溢價月檔至今仍缺，但日檔有）。
+把缺的 10-28 K 線補回後，holdout 5 個週一的前 10 檔名單與多 2 空 2 的部位<b>全部不變</b>，所以 holdout 結果不受影響；受影響的只有「已看過」的 2026/01–10 報告數字（只影響溢價類特徵與當天的報酬計算）。</p>
+<p><b>資料品質摘要</b>：三段原始檔皆無重複、無 OHLC 違規；2020–25 有 4 檔各缺 120 根 1h 棒、2026/01–10 每檔缺 24 根（是 11/03 下載時月檔還沒補齊的 10-28 整天，見上段），缺棒當天該幣不交易。資金費每 8 小時結算為主，SOL 曾有 2 小時結算（99 筆），持有期資金費一律加總實際筆數。平均每天可交易幣數：U_ALL {up['val']['u_all']:.1f}（驗證）／{up['holdout']['u_all']:.1f}（holdout），前 10 檔在 holdout 每天都滿 10 檔（{', '.join(s.replace('USDT', '') for s in q['holdout_panel']['top10_names'])}）。</p>
+{brk("(0) 2026 月檔有整天缺漏（見上段與附錄 A7）：已確認不影響 holdout 部位，但 2026/01–10 的已看過數字是用不完整資料算的。(1) 倖存者偏差：2021–24 驗證期的多頭腿（低資金費的幣）報酬可能被高估，因為下市的失敗幣不在樣本裡。(2) 12/01–12/07 的資金費來自 REST API 而不是資料庫月檔，兩者格式不同（我們從時間差推回結算間隔），若交易所日後修正歷史值，holdout 最後一週的資金費可能有極小差異。(3) 30 日均成交額用交易所回報的 quote volume，若有洗量，成本分級會偏樂觀。")}
 """
 
 
@@ -471,6 +476,19 @@ def ablation_table():
 {table(["標籤", "模型", "12 個特徵 IC [CI]", "10 個特徵 IC [CI]", "差距 12 − 10 [NW 95% CI]", "判讀"], rows)}"""
 
 
+def download_table():
+    rows = [[k2, f"{DC[k]['rows_new']:,}", f"{DC[k]['rows_monthly']:,}", f"{DC[k]['matched']:,}", f"{DC[k]['only_new']:,}", f"{DC[k]['only_monthly']:,}",
+             f"{max(v or 0 for v in DC[k]['max_abs_diff'].values()):.1e}"] for k, k2 in [("klines", "K 線（日檔）"), ("premium", "溢價指數（日檔）"), ("funding", "資金費（REST API）")]]
+    pos = [[r["monday"], "是" if r["top10_same"] else "<b>否</b>", "是" if r["positions_same"] else "<b>否</b>",
+            ", ".join(x.replace("USDT", "") for x in r["long"]), ", ".join(x.replace("USDT", "") for x in r["short"])] for r in DC["holdout_inputs_with_gap_filled"]]
+    return f"""<h3>A7. Holdout 下載方式交叉比對（只用已看過的 2026-10-29 ~ 31）</h3>
+<p class="small">新方法 = holdout 用的日檔＋REST API；對照 = 2026-11-03 下載的月檔（<code>v2/data_2026/raw</code>）。程式 <code>v3/check_download.py</code>，結果 <code>v3/outputs/download_check.json</code>；不計算任何報酬，不算試驗。
+「只有新方法有」的 432 列是月檔缺的 10-29 溢價（18 檔 × 24 小時）。</p>
+{table(["資料", "新方法列數", "月檔列數", "兩者都有", "只有新方法有", "只有月檔有", "最大差距"], rows)}
+<p class="small">補回月檔缺的 2026-10-28 K 線後，holdout 每個週一的決策輸入（只用成交額與資金費）：</p>
+{table(["週一", "前 10 檔相同", "部位相同", "做多", "做空"], pos)}"""
+
+
 def appendix():
     led = LEDGER.copy()
     rows = [[r.run_id, str(r.datetime)[:16].replace("T", " "), r.setup_version, r.trial_family, str(r.trial)[:30], str(r.window).replace(" (16 folds)", "")[:24],
@@ -513,6 +531,7 @@ def appendix():
 <h3>A5. v3 每年淨 Sharpe</h3>
 {table(["策略"] + [str(y) for y in range(2021, 2027)], [[n] + [f2(R['by_year'][k].get(str(y))) for y in range(2021, 2027)] for k, n in [("v3", "v3 主策略（規則）"), ("ml", "ML 挑戰者 LightGBM")]])}
 {ablation_table()}
+{download_table()}
 """
 
 
