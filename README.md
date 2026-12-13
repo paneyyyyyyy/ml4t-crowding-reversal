@@ -57,6 +57,7 @@ python midterm_crowding_reversal/v3/research.py                # -> v3/outputs/r
 python midterm_crowding_reversal/v3/final.py                   # -> v3/outputs/final/final.json (headline table)
 python midterm_crowding_reversal/v3/data_quality.py            # -> v3/outputs/final/data_quality.json
 python midterm_crowding_reversal/v3/check_download.py          # -> v3/outputs/download_check.json (holdout download method vs monthly files, seen dates only)
+python midterm_crowding_reversal/v3/dsr_group.py               # -> v3/outputs/dsr_group.json (DSR with the group-level trial count, incl. a teammate's parallel version)
 python midterm_crowding_reversal/v3/make_figures.py            # -> v3/outputs/figs/*.png
 python midterm_crowding_reversal/v3/build_report.py            # -> report/final/Group7_ML4T_Final_Report.{html,pdf}
 ```
