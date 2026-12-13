@@ -2,7 +2,7 @@
 
 10 minutes, 12 slides, about 50 seconds per slide. Same text as the speaker notes in the PPTX.
 
-## Slide 1: Crowding reversal in crypto perpetuals: one honest holdout
+## Slide 1: Crowding reversal in crypto perpetuals
 
 Good morning. We are Group 7, and our topic is crowding reversal in crypto perpetual futures. At the midterm we found a real signal, but trading it every day cost more than it earned. For the final, we tested the teacher's five suggestions, made every choice on 2021 to 2024 data only, froze the design, and then ran it once on new data from November 2 to December 6, 2026. The short answer: we fixed the cost problem, but the holdout does not confirm the signal, so by our pre-written rules the verdict is No-Go.
 

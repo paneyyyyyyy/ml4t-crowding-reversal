@@ -78,7 +78,7 @@ pres.addSection({ title: "Opening" });
 {
   const s = pres.addSlide({ masterName: "TITLE_DARK", sectionTitle: "Opening" });
   s.addText("ML4T FINAL · 2026-12", { placeholder: "kicker" });
-  s.addText("Crowding reversal in crypto perpetuals: one honest holdout", { placeholder: "title" });
+  s.addText("Crowding reversal in crypto perpetuals", { placeholder: "title" });
   s.addText("We fixed costs and tested the teacher's five ideas. On a holdout run once, the signal was not confirmed: No-Go.", { placeholder: "body" });
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.8, y: 5.05, w: 3.6, h: 0.75, rectRadius: 0.08, fill: { color: HEX.accent2 }, line: { type: "none" }, objectName: "verdict_pill" });
   s.addText("Verdict: No-Go · never resolves", { x: 0.8, y: 5.05, w: 3.6, h: 0.75, fontSize: 17, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: "verdict_text" });
