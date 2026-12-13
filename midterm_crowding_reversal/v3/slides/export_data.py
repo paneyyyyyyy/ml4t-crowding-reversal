@@ -33,5 +33,6 @@ for nm in ["v3", "ml", "ew", "btc"]:
     out["hold"][nm], out["hold_dates"] = hold_eq(nm)
 b = pd.read_parquet(F / "bt_v3_holdout.parquet")
 out["hold_weeks"] = [dict(mon=d.strftime("%m/%d"), names=b.loc[d, "names"]) for d in b.index[b.index.dayofweek == 0]]
+out["ablation"] = json.loads((V3 / "outputs" / "ablation.json").read_text(encoding="utf-8"))
 (Path(__file__).parent / "deck_data.json").write_text(json.dumps(out, indent=0, default=float), encoding="utf-8")
 print("ok", len(out["eq_dates"]), len(out["hold_dates"]))

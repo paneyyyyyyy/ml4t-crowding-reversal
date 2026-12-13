@@ -170,16 +170,18 @@ pres.addSection({ title: "Data, signal and portfolio" });
   card(s, 8.3, 1.55, 4.4, 4.6);
   const t = [
     { text: "Escalation rule", options: { bold: true, fontSize: 16, color: C.text2, breakLine: true } },
-    { text: "A model replaces the current one only if the 95% CI of the IC gap is above 0.", options: { fontSize: 14, breakLine: true, paraSpaceAfter: 8 } },
+    { text: "Replace a model only if the IC gap's 95% CI is above 0.", options: { fontSize: 14, breakLine: true, paraSpaceAfter: 8 } },
     { text: "1-day: LightGBM wins", options: { bold: true, fontSize: 15, color: C.text2, breakLine: true } },
-    { text: `IC ${s3(D.A.h1.lgbm.ic)} ${ci(D.A.h1.lgbm.lo, D.A.h1.lgbm.hi)}, but a daily book is killed by costs.`, options: { fontSize: 14, breakLine: true, paraSpaceAfter: 8 } },
+    { text: `IC ${s3(D.A.h1.lgbm.ic)}, but a daily book is killed by costs.`, options: { fontSize: 14, breakLine: true, paraSpaceAfter: 8 } },
     { text: "7-day: keep the rule", options: { bold: true, fontSize: 15, color: C.text2, breakLine: true } },
-    { text: `Rule IC ${s3(D.A.h7.rule.ic)} ${ci(D.A.h7.rule.lo, D.A.h7.rule.hi)}. The gaps to Ridge and LightGBM are noise (CI ±0.045).`, options: { fontSize: 14, breakLine: true, paraSpaceAfter: 8 } },
+    { text: `Rule IC ${s3(D.A.h7.rule.ic)}; gaps to Ridge and LightGBM are noise (CI ±0.045).`, options: { fontSize: 14, breakLine: true, paraSpaceAfter: 8 } },
     { text: "LSTM is weakest", options: { bold: true, fontSize: 15, color: C.accent2, breakLine: true } },
-    { text: `7-day IC ${s3(D.A.h7.lstm.ic)}; its CI contains 0. 19 coins × ~200 weeks is too little data.`, options: { fontSize: 14 } },
+    { text: `7-day IC ${s3(D.A.h7.lstm.ic)}; its CI contains 0. Too little data.`, options: { fontSize: 14, breakLine: true, paraSpaceAfter: 8 } },
+    { text: "Dropping 2 features", options: { bold: true, fontSize: 15, color: C.text2, breakLine: true } },
+    { text: `Without mom_7d and vol_z_7d (midterm STOP), ${Object.values(D.ablation.results).filter((v) => v.d_lo < 0 && v.d_hi > 0).length} of 6 IC gaps have a CI containing 0 (post-holdout check).`, options: { fontSize: 14 } },
   ];
   s.addText(t, { x: 8.55, y: 1.75, w: 3.95, h: 4.25, color: C.text1, margin: 0, valign: "top", isTextBox: true, objectName: "ladder_text" });
-  s.addNotes("模型比較：規則、Ridge、LightGBM、LSTM，兩種標籤，同一套 16 折 walk-forward、同樣的 12 個特徵。升級規則是新模型的 IC 差距信賴區間要大於 0。1 天標籤下 LightGBM 最好，重現了期中結果，但 1 天的訊號必須每天換倉，成本吃光。7 天標籤下 Ridge 和 LightGBM 只比規則高一點點，信賴區間很寬，所以依規則保留最簡單的資金費規則。LSTM 兩種標籤都最弱，資料量太小，這也是有價值的結果。");
+  s.addNotes("模型比較：規則、Ridge、LightGBM、LSTM，兩種標籤，同一套 16 折 walk-forward、同樣的 12 個特徵。升級規則是新模型的 IC 差距信賴區間要大於 0。1 天標籤下 LightGBM 最好，重現了期中結果，但 1 天的訊號必須每天換倉，成本吃光。7 天標籤下 Ridge 和 LightGBM 只比規則高一點點，信賴區間很寬，所以依規則保留最簡單的資金費規則。LSTM 兩種標籤都最弱，資料量太小，這也是有價值的結果。最後一段是 holdout 後補做的檢查：拿掉期中判為 STOP 的兩個特徵，6 組比較裡 5 組 IC 沒有差別，證實它們沒有額外預測力；部署的規則本來就不用這些特徵。");
 }
 
 // ============ 6. Portfolio experiments
@@ -265,9 +267,9 @@ pres.addSection({ title: "Holdout and diagnosis" });
   ];
   s.addTable(rows, { x: 0.6, y: 1.55, w: 12.1, colW: [2.75, 2.0, 2.0, 2.0, 1.75, 1.6], fontSize: 13, color: "2B2622", border: { type: "solid", color: "D8CFBC", pt: 0.75 },
                      fill: { color: "FFFFFF" }, rowH: 0.42, valign: "middle", margin: 0.06, objectName: "headline_table" });
-  s.addText(`The holdout has 5 weeks and 5 rebalances: the Sharpe CI is about ±10 (v3 ${ci(ph.net_lo, ph.net_hi, s2)}), so read these numbers as description, not proof.`,
+  s.addText(`The holdout has 5 weeks and 5 rebalances: the Sharpe CI is about ±10 (v3 ${ci(ph.net_lo, ph.net_hi, s2)}), so read these numbers as description, not proof. A post-holdout feature check added 6 trials: ${D.ablation.dsr_after.n_trials} trials, DSR ${D.ablation.dsr_after.dsr.toFixed(2)}.`,
             { x: 0.6, y: 6.25, w: 12.1, h: 0.55, fontSize: 13, italic: true, color: C.accent3, margin: 0, isTextBox: true, objectName: "headline_note" });
-  s.addNotes("這是總表。左邊是驗證期，中間是 holdout，右邊是基準：ML 主模型 LightGBM 在同樣交易規則下的結果，和兩個被動基準。v3 部署的就是非 ML 規則，所以主策略等於規則基準。Holdout 淨 Sharpe 1.77、賺 2.4%，同期 BTC 跌 41%、等權做多跌 36%。但訊號：IC 是 −0.004，信賴區間正負 0.21，等於 0。Deflated Sharpe 在 61 次試驗下只有 0.19。Holdout 只有 5 週，這些數字只能當描述。");
+  s.addNotes("這是總表。左邊是驗證期，中間是 holdout，右邊是基準：ML 主模型 LightGBM 在同樣交易規則下的結果，和兩個被動基準。v3 部署的就是非 ML 規則，所以主策略等於規則基準。Holdout 淨 Sharpe 1.77、賺 2.4%，同期 BTC 跌 41%、等權做多跌 36%。但訊號：IC 是 −0.004，信賴區間正負 0.21，等於 0。Deflated Sharpe 在 61 次試驗下只有 0.19；holdout 後我們補做特徵消融，試驗變 67 次，DSR 降到 0.17，判定不變。Holdout 只有 5 週，這些數字只能當描述。");
 }
 
 // ============ 10. Equity
@@ -293,7 +295,7 @@ pres.addSection({ title: "Holdout and diagnosis" });
     ["Signal", "lost", `IC ${s3(IC["v3|val"].ic)} → ${s3(IC["v3|holdout"].ic)}; positive in only 2 of 5 weeks`, HEX.accent6],
     ["Portfolio", "gained", `Short leg ${pc(ph.ann_short / 52, 1)}/week; long leg ${pc(ph.ann_long / 52, 1)}/week`, HEX.dk2],
     ["Costs", "fine", `Gross ${s2(ph.gross_sharpe)} → net ${s2(ph.net_sharpe)}; break-even ${ph.breakeven_bps.toFixed(0)} bp`, HEX.dk2],
-    ["Inference", "fails", `DSR ${D.dsr["v3|val|ledger"].dsr.toFixed(2)} with ${D.n_trials.ledger} trials; MinTRL ${D.min_trl.toFixed(1)} years`, HEX.accent6],
+    ["Inference", "fails", `DSR ${D.dsr["v3|val|ledger"].dsr.toFixed(2)} (${D.n_trials.ledger} trials) → ${D.ablation.dsr_after.dsr.toFixed(2)} (${D.ablation.dsr_after.n_trials}); MinTRL ${D.min_trl.toFixed(1)} years`, HEX.accent6],
   ];
   steps.forEach(([h, tag, b, c], i) => {
     const x = 0.6 + i * 3.08;
@@ -316,7 +318,7 @@ pres.addSection({ title: "Holdout and diagnosis" });
     { text: `✗  Validation DSR > 0.5 (${D.dsr["v3|val|ledger"].dsr.toFixed(2)})`, options: { fontSize: 14, breakLine: true, paraSpaceAfter: 6 } },
     { text: "No-Go · outcome: never resolves", options: { bold: true, fontSize: 15, color: C.accent6 } },
   ], { x: 8.35, y: 4.2, w: 4.2, h: 2.5, color: C.text1, margin: 0, valign: "top", isTextBox: true, objectName: "go_text" });
-  s.addNotes("價值在哪裡流失？第一，訊號層：IC 從 0.059 掉到幾乎 0，5 週只有 2 週為正，排序沒有預測力。第二，投組層反而賺：放空資金費最高的 BTC、NEAR，在崩盤中空頭腿每週賺 4.6%，多頭腿虧 4.1%。第三，成本沒問題。第四，推論：61 次試驗下 DSR 只有 0.19。下面的圖很重要：驗證期是多頭腿賺錢，2025 以後變成空頭腿賺、多頭腿虧，型態已經改變。事先寫好的三項 Go 規則只過一項，判定 No-Go，結果型態是 never resolves。");
+  s.addNotes("價值在哪裡流失？第一，訊號層：IC 從 0.059 掉到幾乎 0，5 週只有 2 週為正，排序沒有預測力。第二，投組層反而賺：放空資金費最高的 BTC、NEAR，在崩盤中空頭腿每週賺 4.6%，多頭腿虧 4.1%。第三，成本沒問題。第四，推論：61 次試驗下 DSR 只有 0.19，加上事後的特徵消融變 67 次、0.17。下面的圖很重要：驗證期是多頭腿賺錢，2025 以後變成空頭腿賺、多頭腿虧，型態已經改變。事先寫好的三項 Go 規則只過一項，判定 No-Go，結果型態是 never resolves。");
 }
 
 // ============ 12. Conclusion
