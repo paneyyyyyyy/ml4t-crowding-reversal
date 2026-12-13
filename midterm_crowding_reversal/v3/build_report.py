@@ -25,6 +25,7 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 R = json.loads((F / "final.json").read_text(encoding="utf-8"))
 RJ = json.loads((OUT / "research.json").read_text(encoding="utf-8"))
+AB = json.loads((OUT / "ablation.json").read_text(encoding="utf-8"))
 DQ = json.loads((F / "data_quality.json").read_text(encoding="utf-8"))
 LEDGER = pd.read_csv(ROOT / "run_log.csv")
 P, IC, RK, OV, DSR, CS = R["perf"], R["ic"], R["risk"], R["overlay"], R["dsr"], R["cost_sweep"]
@@ -234,6 +235,23 @@ def section3():
 """
 
 
+def ablation_sentence():
+    r = AB["results"]
+    lab = {"ridge": "Ridge", "lgbm": "LightGBM", "lstm": "LSTM"}
+    ins = [k for k, v in r.items() if v["d_lo"] < 0 < v["d_hi"]]
+    out = [k for k in r if k not in ins]
+    l7 = r["h7_lstm"]
+    s = (f"(2) 12 個特徵是期中定的，凍結前沒有重新篩選。holdout 開過之後，我們只用 2021–24 驗證期補做了消融比較（附錄 A6，帳本 6 次試驗）："
+         f"拿掉期中判為 STOP 的 mom_7d、vol_z_7d 後，Ridge、LightGBM、LSTM 在兩種標籤下共 {len(r)} 組，"
+         f"{len(ins)} 組的 IC 差距（12 減 10 個特徵）信賴區間含 0（例如 LSTM 7 天 {f3(l7['d_ic'])} {ci(l7['d_lo'], l7['d_hi'], f3)}）")
+    for k in out:
+        v = r[k]; h = "1 天" if k.startswith("h1") else "7 天"
+        s += (f"；只有 {lab[k.split('_')[1]]} {h} 的差距 {f3(v['d_ic'])}，信賴區間上界 {v['d_hi']:+.5f} 剛好低於 0，"
+              f"代表拿掉這兩個特徵{'反而略好' if v['d_ic'] < 0 else '略差'}")
+    s += "。這和期中篩選把它們判為 STOP 一致：它們沒有額外的預測力。部署的規則 −F7 本來就不使用這些特徵，所以不影響結論。"
+    return s
+
+
 def section4():
     feats = [
         ["funding_z_30d", "擁擠", "當日資金費對自身 30 天的 z 分數", "≤ d 00:00 結算"], ["funding_last", "擁擠", "最後一次已結算資金費", "≤ d 00:00"],
@@ -265,7 +283,7 @@ def section4():
 <div style="display:flex; gap:10px"><div style="flex:1">{table(["v1 特徵（1 天）", "IC", "NW 95% CI", "判定"], tri)}</div>
 <div style="flex:1">{table(["v2 擁擠定義（7 天，每週）", "IC", "NW 95% CI", "結論"], s0r)}
 <p class="small">失敗的特徵：mom_7d、vol_z_7d（v1 判定 STOP，CI 含 0）；S4 成交量暴增、S5 7 天漲幅（CI 含 0）。追價型的「擁擠」沒有反轉效果，資金費型的才有。v1 的 corr_btc_30d、rvol_7d IC 很強但屬於「慢變的幣種特性」，不是擁擠本身。</p></div></div>
-{brk("(1) S1（F7）是在 2021–24 上從 6 個候選中挑出的最佳者，它在驗證期的 IC 本身就帶有選擇偏誤。(2) 12 個特徵是期中定的，期末沒有重新篩選；若老師期中提到的是「特徵消融」，我們沒有做。(3) 資金費結算間隔若再改變（例如更多幣改成 4 小時），F7 的尺度會跟著變，橫斷面排名可以吸收部分但不是全部影響。")}
+{brk(f"(1) S1（F7）是在 2021–24 上從 6 個候選中挑出的最佳者，它在驗證期的 IC 本身就帶有選擇偏誤。{ablation_sentence()}(3) 資金費結算間隔若再改變（例如更多幣改成 4 小時），F7 的尺度會跟著變，橫斷面排名可以吸收部分但不是全部影響。")}
 """
 
 
@@ -411,7 +429,7 @@ def section7():
 <h3>總表（signal → portfolio → costs → risk overlay → inference）</h3>
 {headline()}
 <p class="small">同資產被動基準在驗證期：等權做多淨 Sharpe {f2(P['ew|val']['net_sharpe'])}、BTC {f2(P['btc|val']['net_sharpe'])}（v3 {f2(pv['net_sharpe'])}）；被動等權驗證期淨 Sharpe {f2(P['ew|val']['net_sharpe'])}、最大回撤 {pc(P['ew|val']['max_dd'])}、beta {f2(RK['ew|val']['beta_beta'])}。
-Sharpe 的 CI 用 Lo (2002) 近似；holdout 只有 35 天，Sharpe CI 寬達 ±10，只能當描述。DSR 的 SR 離散度取 9 個 v3 投組候選（年化 {R['n_trials']['sr_std_ann']:.2f}）；保守試驗數 {N_CON} 時驗證期 DSR = {DSR['v3|val|conservative']['dsr']:.2f}。最短紀錄長度（MinTRL，SR {f2(pv['net_sharpe'])}）= {R['min_trl_years']:.1f} 年。</p>
+Sharpe 的 CI 用 Lo (2002) 近似；holdout 只有 35 天，Sharpe CI 寬達 ±10，只能當描述。DSR 的 SR 離散度取 9 個 v3 投組候選（年化 {R['n_trials']['sr_std_ann']:.2f}）；保守試驗數 {N_CON} 時驗證期 DSR = {DSR['v3|val|conservative']['dsr']:.2f}。holdout 後補做的特徵消融（附錄 A6）讓帳本試驗數變成 {AB['dsr_after']['n_trials']}，驗證期 DSR 變為 {AB['dsr_after']['dsr']:.2f}（保守 {AB['dsr_after_conservative']['dsr']:.2f}），不影響判定。最短紀錄長度（MinTRL，SR {f2(pv['net_sharpe'])}）= {R['min_trl_years']:.1f} 年。</p>
 <div class="box"><b>Go / No-Go（事先寫定）</b>：① holdout IC CI 下界 &gt; 0：{mark(go['ic_ci_lo_gt_0'])}（{f3(ich['ic'])}，{ci(ich['lo'], ich['hi'], f3)}）　② holdout 淨 Sharpe &gt; 0：{mark(go['net_sharpe_gt_0'])}（{f2(ph['net_sharpe'])}）　③ 驗證 DSR &gt; 0.5：{mark(go['dsr_gt_half'])}（{dsr_v['dsr']:.2f}）
 → <b class="bad">No-Go</b>。<b>結果型態</b>（依 protocol §7 的機械式分類）：<b>{' + '.join(R['outcome'])}</b>。實質上應讀作 <b>never resolves</b>：IC 點估計 {f3(ich['ic'])} 只比 0 小一點點，CI 同時包含 0 與驗證值 {f3(icv['ic'])}；淨 Sharpe 為正但 CI 也包含 0。</div>
 <figure>{img("fig_equity.png")}<figcaption>圖 7.1　扣成本權益曲線（對數），灰色 = 已看過的 2025–2026/10，紅色虛線 = holdout 起點；右圖為 holdout 放大。</figcaption></figure>
@@ -440,6 +458,19 @@ Sharpe 的 CI 用 Lo (2002) 近似；holdout 只有 35 天，Sharpe CI 寬達 ±
 """
 
 
+def ablation_table():
+    lab = {"ridge": "Ridge", "lgbm": "LightGBM", "lstm": "LSTM"}
+    rows = [[("1 天（每日 IC）" if k.startswith("h1") else "7 天（每週一 IC）"), lab[k.split("_")[1]],
+             f"{f3(v['ic_f12'])} {ci(v['lo_f12'], v['hi_f12'], f3)}", f"{f3(v['ic_f10'])} {ci(v['lo_f10'], v['hi_f10'], f3)}",
+             f"{f3(v['d_ic'])} {ci(v['d_lo'], v['d_hi'], f3)}", "含 0" if v["d_lo"] < 0 < v["d_hi"] else "<b>不含 0</b>"]
+            for k, v in AB["results"].items()]
+    rep = max(AB["repro_f12"].values())
+    return f"""<h3>A6. 特徵消融：12 vs 10 個特徵（holdout 後補做，只用 2021–24）</h3>
+<p class="small">拿掉期中篩選判為 STOP 的 mom_7d、vol_z_7d。其他設定與實驗 A 完全相同：16 折 walk-forward、同樣的標籤、巢狀調參與 LSTM 設定。規則 −F7 不使用這些特徵，所以不比。
+這是 holdout 開過之後才做的診斷，不改變凍結規格，6 組比較記入帳本（R033–R038）。重現檢查：本次重跑的 12 特徵預測與實驗 A 存檔的最大差距為 {rep:.1e}。</p>
+{table(["標籤", "模型", "12 個特徵 IC [CI]", "10 個特徵 IC [CI]", "差距 12 − 10 [NW 95% CI]", "判讀"], rows)}"""
+
+
 def appendix():
     led = LEDGER.copy()
     rows = [[r.run_id, str(r.datetime)[:16].replace("T", " "), r.setup_version, r.trial_family, str(r.trial)[:30], str(r.window).replace(" (16 folds)", "")[:24],
@@ -461,14 +492,14 @@ def appendix():
         ["標籤價格規則與回測成交規則一致", "是：01:00 開盤 → 01:00 開盤、含實際資金費；7 天標籤配每週持有（§4）"],
         ["Scaler 與門檻只在訓練折估計", "是：特徵為每日橫斷面排名（不需 scaler）；BTC 波動三分位用擴張窗 t−1；超參數巢狀選定（§2、§5）"],
         ["Holdout 在凍結後只跑一次", "是，但第一次執行在建面板時當機（未計算任何統計量），修正後重跑一次；已揭露（§2）"],
-        ["DSR 用帳本真實試驗數", f"是：{N_LED} 次（另報保守 {N_CON} 次）（§7）"],
+        ["DSR 用帳本真實試驗數", f"是：holdout 時 {N_LED} 次（另報保守 {N_CON} 次）；事後消融後 {AB['dsr_after']['n_trials']} 次，DSR 一併報告（§7、A6）"],
         ["風險指標用策略報酬計算", "是：全部用投組每日淨報酬（§6、§7）"],
         ["報告每個數字來自同一次完整執行", "總表、第 6–7 節來自 final.py 的唯一一次執行（第 7 節四模型 IC 表與滾動 IC 由 make_figures.py 用同一次執行的預測與相同標籤程式計算）；第 5 節與實驗 B 表來自 research.py（2021–24）。兩者對同一設定的驗證期數字一致（淨 Sharpe 1.63），IC 因 final 能看到 2024-12-30 那週的標籤而多 1 週（208 → 209 週）"],
     ]
     return f"""
 <h2 class="pb">附錄</h2>
 <h3>A1. 研究帳本（run_log.csv，全部 {len(led)} 列）</h3>
-<p class="small">計入試驗的 n_configs 加總：v1 {by.get('v1', 0)}、v2 {by.get('v2', 0)}、v3 {by.get('v3', 0)}，合計 <b>{N_LED}</b>。v2 的兩列（R010–R011）是 2026-12-11 從 <code>v2/v2_research.json</code> 補登（v2 當時沒寫進帳本）。修 bug 不算試驗；holdout 與已看過資料的評估不算試驗。</p>
+<p class="small">計入試驗的 n_configs 加總：v1 {by.get('v1', 0)}、v2 {by.get('v2', 0)}、v3 {by.get('v3', 0)}，合計 <b>{sum(by.values())}</b>（holdout 執行時為 {N_LED}；R033–R038 是 holdout 後補做的特徵消融，附錄 A6）。v2 的兩列（R010–R011）是 2026-12-11 從 <code>v2/v2_research.json</code> 補登（v2 當時沒寫進帳本）。修 bug 不算試驗；holdout 與已看過資料的評估不算試驗。</p>
 {table(["ID", "時間", "版本", "類別", "試驗", "期間", "計入", "n", "決定"], rows, "tiny")}
 <h3>A2. 執行紀錄（git log）</h3>
 {table(["commit", "時間（+08:00）", "內容"], gr)}
@@ -481,6 +512,7 @@ def appendix():
 {table(["檢查項目", "狀態"], checks)}
 <h3>A5. v3 每年淨 Sharpe</h3>
 {table(["策略"] + [str(y) for y in range(2021, 2027)], [[n] + [f2(R['by_year'][k].get(str(y))) for y in range(2021, 2027)] for k, n in [("v3", "v3 主策略（規則）"), ("ml", "ML 挑戰者 LightGBM")]])}
+{ablation_table()}
 """
 
 
