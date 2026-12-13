@@ -2,7 +2,7 @@
 v3/outputs/research.json (experiments A/B, 2021-24), v3/outputs/final/final.json (frozen spec, one end-to-end
 run incl. the single holdout look), v3/outputs/final/data_quality.json, run_log.csv.
 
-    python midterm_crowding_reversal/v3/build_report.py   -> report/final/Group7_ML4T_Final_Report.{html,pdf}
+    python midterm_crowding_reversal/v3/build_report.py   -> finaldocs/Group7_ML4T_Final_Report.{html,pdf}
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ ROOT = HERE.parent
 OUT = HERE / "outputs"
 F = OUT / "final"
 FIG = OUT / "figs"
-DEST = ROOT / "report" / "final"
+DEST = ROOT.parent / "finaldocs"
 DEST.mkdir(parents=True, exist_ok=True)
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 

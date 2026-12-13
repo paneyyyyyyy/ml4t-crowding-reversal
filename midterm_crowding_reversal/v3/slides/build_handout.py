@@ -1,7 +1,7 @@
 """每頁投影片 + 中文講解的講義 PDF（A4 直式，一頁一張投影片）。
 
     python midterm_crowding_reversal/v3/slides/build_handout.py
-需要先有 report/final/Group7_ML4T_Final_Presentation.pdf（PowerPoint 匯出）。
+需要先有 finaldocs/Group7_ML4T_Final_Presentation.pdf（PowerPoint 匯出）。
 """
 from __future__ import annotations
 
@@ -9,10 +9,12 @@ import base64
 import subprocess
 from pathlib import Path
 
+import json
+
 import pypdfium2
 
 HERE = Path(__file__).resolve().parent
-FINAL = HERE.parents[1] / "report" / "final"
+FINAL = HERE.parents[2] / "finaldocs"
 DECK_PDF = FINAL / "Group7_ML4T_Final_Presentation.pdf"
 OUT_HTML = FINAL / "Group7_ML4T_Final_簡報中文講解.html"
 OUT_PDF = FINAL / "Group7_ML4T_Final_簡報中文講解.pdf"
@@ -68,12 +70,11 @@ PAGES = [
       "1 天標籤：LightGBM 最好（IC 0.063），重現期中結果；但 1 天訊號必須每天換倉，成本吃光。",
       "7 天標籤：規則 0.058、Ridge 0.058、LightGBM 0.064，差距都在雜訊內（CI 約 ±0.045），所以保留最簡單的規則。",
       "LSTM 兩種標籤都最弱（7 天 0.029，CI 含 0）；19 檔 × 約 200 週資料太少。",
-      "holdout 後補做的特徵消融：拿掉期中判為 STOP 的 mom_7d、vol_z_7d，Ridge、LightGBM、LSTM × 兩種標籤共 6 組，5 組 IC 差距的信賴區間含 0，唯一例外（Ridge 1 天）是拿掉後略好 → 兩個特徵沒有額外預測力（報告附錄 A6）。"],
+      "holdout 後補做特徵消融：拿掉期中判為 STOP 的 mom_7d、vol_z_7d，6 組比較中 5 組 IC 沒有差別 → 兩個特徵沒有額外預測力（附錄 A6）。"],
      [("IC", "預測分數和實際報酬的排名相關係數；> 0 代表排名有預測力。"),
       ("信賴區間（CI）", "數字的合理範圍；包含 0 表示可能其實沒有效果。")],
      [("為什麼規則沒有用到這 12 個特徵？", "部署的是規則 −F7，只用 F7 一個輸入；12 個特徵用在三個 ML 模型，LightGBM 也在 holdout 上用同樣規則跑過。F7 是 v2 才選出的，不在期中凍結的 12 個特徵裡，這是 ML 比較上的一個限制。"),
-      ("LightGBM IC 比較高，為什麼不用？", "高的幅度（+0.006）遠小於誤差範圍，依事先規則不升級；而且它的特徵歸因主要是跟 BTC 相關性和波動度，不是擁擠度本身。"),
-      ("LSTM 是不是沒調好？", "超參數事先固定、只試一組，避免增加試驗數；根本限制是資料量。")]),
+      ("LightGBM IC 比較高，為什麼不用？", "高的幅度（+0.006）遠小於誤差範圍，依事先規則不升級；而且它的特徵歸因主要是跟 BTC 相關性和波動度，不是擁擠度本身。")]),
     ("投組實驗 B1–B4",
      "一次改一個因子，看哪一種投組設計在 2021–24 最好。橘色是每一步選中的。",
      ["選擇規則：2021–22 和 2023–24 兩段淨 Sharpe 都要 > 0，再取全期最高。",
@@ -141,27 +142,29 @@ PAGES = [
 
 CSS = """
 @page { size: A4; margin: 12mm 14mm; }
-body { font-family: "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif; font-size: 10.5pt; line-height: 1.55; color: #2B2622; }
+body { font-family: "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif; font-size: 10pt; line-height: 1.5; color: #2B2622; }
 .page { break-after: page; }
 .page:last-child { break-after: auto; }
 .hdr { display: flex; justify-content: space-between; font-size: 9pt; color: #7A5C48; margin-bottom: 4px; }
 h2 { font-size: 15pt; color: #3F5B4A; margin: 2px 0 6px 0; }
-img { width: 100%; border: 1px solid #D8CFBC; border-radius: 4px; }
+img { width: 80%; display: block; margin: 0 auto; border: 1px solid #D8CFBC; border-radius: 4px; }
 .lead { background: #EFE9D7; padding: 6px 10px; border-radius: 4px; margin: 8px 0; }
 h3 { font-size: 11pt; color: #C77B5A; margin: 8px 0 3px 0; }
 ul { margin: 0 0 4px 18px; padding: 0; } li { margin: 2px 0; }
 .terms td { padding: 2px 6px; vertical-align: top; font-size: 9.8pt; } .terms td:first-child { white-space: nowrap; font-weight: 600; color: #3F5B4A; }
 .qa p { margin: 2px 0 5px 0; font-size: 10pt; } .q { font-weight: 600; }
+.zh { background: #F7F1E6; padding: 5px 9px; border-radius: 4px; font-size: 10pt; margin: 2px 0 4px 0; }
 .cover h1 { font-size: 22pt; color: #3F5B4A; margin: 40mm 0 4mm 0; }
 """
 
 
 def build():
+    zh = json.loads((HERE / "script.json").read_text(encoding="utf-8"))["zh"]
     doc = pypdfium2.PdfDocument(str(DECK_PDF))
     assert len(doc) == len(PAGES), (len(doc), len(PAGES))
     parts = ['<div class="page cover"><h1>Group 7 期末簡報：逐頁中文講解</h1>'
              '<p>加密永續合約擁擠反轉 · ML4T 期末 · 2026-12</p>'
-             '<p>每頁上方是投影片，下方是：這頁在講什麼、重點、名詞解釋、可能被問的問題與回答。'
+             '<p>每頁上方是投影片，下方是：這頁在講什麼、重點、中文逐字稿（對照英文講稿；英文講稿在 PPTX 的講者備註與 Group7_ML4T_Final_Presentation_Script_EN.md）、名詞解釋、可能被問的問題與回答。'
              '數字都來自期末報告同一次執行（<code>v3/outputs</code>）。報告 10 分鐘，每頁約 50 秒。</p></div>']
     for i, (title, lead, pts, terms, qa) in enumerate(PAGES):
         img = doc[i].render(scale=2.0).to_pil()
@@ -170,6 +173,7 @@ def build():
         h = [f'<div class="page"><div class="hdr"><span>第 {i + 1} / {len(PAGES)} 頁</span><span>Group 7 · ML4T 期末簡報講解</span></div>',
              f"<h2>{title}</h2>", f'<img src="data:image/png;base64,{b64}">', f'<div class="lead">{lead}</div>',
              "<h3>重點</h3><ul>" + "".join(f"<li>{p}</li>" for p in pts) + "</ul>"]
+        h.append(f'<h3>中文逐字稿（英文講稿的對照）</h3><p class="zh">{zh[i]}</p>')
         if terms:
             h.append('<h3>名詞</h3><table class="terms">' + "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in terms) + "</table>")
         if qa:

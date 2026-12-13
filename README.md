@@ -1,6 +1,6 @@
 # Group 7 · Crypto perpetuals crowding reversal (ML4T final)
 
-Final report: [`midterm_crowding_reversal/report/final/Group7_ML4T_Final_Report.pdf`](midterm_crowding_reversal/report/final/Group7_ML4T_Final_Report.pdf)
+All final deliverables are in [`finaldocs/`](finaldocs/): report [`Group7_ML4T_Final_Report.pdf`](finaldocs/Group7_ML4T_Final_Report.pdf), slides [`Group7_ML4T_Final_Presentation.pptx`](finaldocs/Group7_ML4T_Final_Presentation.pptx) (+ PDF), English speaker script [`Group7_ML4T_Final_Presentation_Script_EN.md`](finaldocs/Group7_ML4T_Final_Presentation_Script_EN.md), and the Chinese per-slide handout with the Chinese script [`Group7_ML4T_Final_簡報中文講解.pdf`](finaldocs/Group7_ML4T_Final_簡報中文講解.pdf).
 
 The final spec (v3) ranks Binance USDT-M perpetuals by their 7-day mean funding rate. Each Monday it goes long the 2 least crowded and short the 2 most crowded of the 10 most liquid coins, and holds for a week.
 It was chosen on 2021–2024 only by the rules in [`v3/protocol_v3.md`](midterm_crowding_reversal/v3/protocol_v3.md), frozen in
@@ -13,13 +13,13 @@ It was chosen on 2021–2024 only by the rules in [`v3/protocol_v3.md`](midterm_
 README.md                     this file
 README_HANDOFF.md             midterm hand-off notes (v1, v2)
 docs/                         course guides, teacher feedback, final experiment plan
+finaldocs/                    FINAL deliverables: report, slides, English script, Chinese handout
 data/crypto/market/           raw Binance archives 2020-01..2025-12 (parquet, not in git: rebuild below)
 midterm_crowding_reversal/
   setup.yaml, 02_..08_*.py    v1 (midterm, daily LightGBM), src/ shared feature/label code
   v2/                         v2 (weekly + band), 2026-01..10 data downloader
   v3/                         FINAL: protocol, lib, research, setup_v3.yaml, holdout downloader, final run, figures, report
   run_log.csv                 research ledger (v1 + v2 backfill + v3), source of the DSR trial count
-  report/final/               final report (PDF + HTML)
 ```
 
 ## Rebuild everything from the repository root
@@ -59,7 +59,7 @@ python midterm_crowding_reversal/v3/data_quality.py            # -> v3/outputs/f
 python midterm_crowding_reversal/v3/check_download.py          # -> v3/outputs/download_check.json (holdout download method vs monthly files, seen dates only)
 python midterm_crowding_reversal/v3/dsr_group.py               # -> v3/outputs/dsr_group.json (DSR with the group-level trial count, incl. a teammate's parallel version)
 python midterm_crowding_reversal/v3/make_figures.py            # -> v3/outputs/figs/*.png
-python midterm_crowding_reversal/v3/build_report.py            # -> report/final/Group7_ML4T_Final_Report.{html,pdf}
+python midterm_crowding_reversal/v3/build_report.py            # -> finaldocs/Group7_ML4T_Final_Report.{html,pdf}
 ```
 
 The headline table is section 7 of the report; its numbers are under `perf`, `ic`, `overlay`, `dsr` in `v3/outputs/final/final.json`.
@@ -74,7 +74,7 @@ The headline table is section 7 of the report; its numbers are under `perf`, `ic
 
 ## Slides
 
-`python midterm_crowding_reversal/v3/slides/export_data.py` then `node midterm_crowding_reversal/v3/slides/build_deck.js midterm_crowding_reversal/report/final/Group7_ML4T_Final_Presentation.pptx` (needs `npm install pptxgenjs`). 12 slides, speaker notes in Chinese.
+`python midterm_crowding_reversal/v3/slides/export_data.py` then `node midterm_crowding_reversal/v3/slides/build_deck.js finaldocs/Group7_ML4T_Final_Presentation.pptx` (needs `npm install pptxgenjs`; speaker notes come from `v3/slides/script.json`), export the PDF from PowerPoint, then `python midterm_crowding_reversal/v3/slides/export_script.py` (English script) and `python midterm_crowding_reversal/v3/slides/build_handout.py` (Chinese handout with the Chinese script). 12 slides.
 
 ## History rewrite (2026-12-11)
 

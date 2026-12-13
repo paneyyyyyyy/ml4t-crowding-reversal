@@ -4,7 +4,8 @@ const fs = require("fs");
 const path = require("path");
 const pptxgen = require(process.env.PPTXGENJS || "pptxgenjs");
 const D = JSON.parse(fs.readFileSync(path.join(__dirname, "deck_data.json"), "utf8"));
-const OUT = process.argv[2] || path.join(__dirname, "Group7_ML4T_Final_Presentation.pptx");
+const SCRIPT = JSON.parse(fs.readFileSync(path.join(__dirname, "script.json"), "utf8")); // speaker notes (en) + Chinese version (zh, used in the handout)
+const OUT = process.argv[2] || path.join(__dirname, "..", "..", "..", "finaldocs", "Group7_ML4T_Final_Presentation.pptx");
 
 const THEME = {
   name: "Group7 Crowding",
@@ -82,7 +83,7 @@ pres.addSection({ title: "Opening" });
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.8, y: 5.05, w: 3.6, h: 0.75, rectRadius: 0.08, fill: { color: HEX.accent2 }, line: { type: "none" }, objectName: "verdict_pill" });
   s.addText("Verdict: No-Go · never resolves", { x: 0.8, y: 5.05, w: 3.6, h: 0.75, fontSize: 17, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: "verdict_text" });
   s.addText("114AB8007 劉芷嬅 · 114AB8024 李宛樺 · 114AB8046 莊佩蓁 · 114AB8044 陳宜君 · 114012124 Hyung Yun Kim", { x: 0.8, y: 6.35, w: 11.7, h: 0.4, fontSize: 14, color: C.accent4, margin: 0, isTextBox: true, objectName: "team" });
-  s.addNotes("大家好，我們是第 7 組，題目是加密永續合約的擁擠反轉。期中我們找到訊號，但每天換倉的成本把獲利吃光。期末我們依老師的五點建議做了比較實驗，所有選擇只用 2021–2024，凍結規格後在 2026 年 11 月到 12 月初的新資料上只跑一次 holdout。先講結論：成本問題解決了，但 holdout 不足以確認訊號，依事先寫好的規則判定 No-Go。");
+  s.addNotes(SCRIPT.en[0]);
 }
 
 // ============ 2. What changed
@@ -102,7 +103,7 @@ pres.addSection({ title: "Changes and protocol" });
                      fill: { color: "FFFFFF" }, rowH: 0.62, valign: "middle", margin: 0.08, objectName: "changes_table" });
   s.addText("Final spec v3: score = −F7 (7-day mean funding) · top-10 coins · long 2 least crowded, short 2 most crowded · rebalance every Monday · equal weight",
             { x: 0.6, y: 5.85, w: 12.1, h: 0.75, fontSize: 15, bold: true, color: C.text2, fill: { color: "EFE9D7" }, margin: 0.15, valign: "middle", isTextBox: true, objectName: "spec_box" });
-  s.addNotes("老師期中給了五個建議，我們每一個都對應一個事先宣告的實驗，而且選擇只用 2021–2024。幣種：只留成交額前 10 檔、每邊 2 檔最好。方向：多空兩段都穩，所以保留多空。持有：每天換倉是負的，每週換倉最好。模型：加了 LSTM，四個模型同一套切分比較。最後選出的 v3 是：用 7 天平均資金費排序、前 10 檔、多 2 空 2、每週一換倉。");
+  s.addNotes(SCRIPT.en[1]);
 }
 
 // ============ 3. Protocol
@@ -131,7 +132,7 @@ pres.addSection({ title: "Changes and protocol" });
   });
   s.addText("Disclosed: the first holdout attempt crashed while building the panel, before any statistic was computed. We fixed the bug and ran once. Holdout dates still need the teacher's approval.",
             { x: 0.6, y: 5.6, w: 12.1, h: 0.85, fontSize: 14, color: C.accent3, italic: true, margin: 0, valign: "top", isTextBox: true, objectName: "disclosure" });
-  s.addNotes("資料使用分四段：2020 只訓練；2021–2024 是驗證期，所有選擇都在這裡做；2025 和 2026 年 1 到 10 月期中已經看過，只能報告；2026 年 11 月 2 日到 12 月 6 日是唯一乾淨的 holdout。流程是：先把實驗和選擇規則寫進 protocol 並 commit，再跑實驗，凍結規格、打 git tag，凍結後才下載 holdout 資料，只跑一次。要誠實說明一件事：第一次執行在建資料面板時當機，那時還沒算出任何數字，修好後才正式跑一次，紀錄都保留在 repo。");
+  s.addNotes(SCRIPT.en[2]);
 }
 
 // ============ 4. Data and PIT
@@ -154,7 +155,7 @@ pres.addSection({ title: "Data, signal and portfolio" });
   ];
   s.addTable(rows, { x: 0.6, y: 3.85, w: 12.1, colW: [3.6, 8.5], fontSize: 14, color: "2B2622", border: { type: "solid", color: "D8CFBC", pt: 0.75 },
                      fill: { color: "FFFFFF" }, rowH: 0.45, valign: "middle", margin: 0.08, objectName: "pit_table" });
-  s.addNotes("資料來自 Binance 公開資料庫：每小時 K 線、溢價指數和實際資金費結算。時間點檢查：所有特徵都標記用到的最後一筆資料時間，全樣本沒有一列晚於決策時點。標籤和回測都用 01:00 開盤價進出。成交量篩選只用決策前 30 天。這裡也更正期中的說法：LUNA、FTT 不是被排除，而是一開始就不在資料裡，這是倖存者偏差，會讓結果偏樂觀；2022 年 5 月是壓力測試的時間區間。");
+  s.addNotes(SCRIPT.en[3]);
 }
 
 // ============ 5. Signal ladder
@@ -181,7 +182,7 @@ pres.addSection({ title: "Data, signal and portfolio" });
     { text: `Without mom_7d and vol_z_7d (midterm STOP), ${Object.values(D.ablation.results).filter((v) => v.d_lo < 0 && v.d_hi > 0).length} of 6 IC gaps have a CI containing 0 (post-holdout check).`, options: { fontSize: 14 } },
   ];
   s.addText(t, { x: 8.55, y: 1.75, w: 3.95, h: 4.25, color: C.text1, margin: 0, valign: "top", isTextBox: true, objectName: "ladder_text" });
-  s.addNotes("模型比較：規則、Ridge、LightGBM、LSTM，兩種標籤，同一套 16 折 walk-forward、同樣的 12 個特徵。升級規則是新模型的 IC 差距信賴區間要大於 0。1 天標籤下 LightGBM 最好，重現了期中結果，但 1 天的訊號必須每天換倉，成本吃光。7 天標籤下 Ridge 和 LightGBM 只比規則高一點點，信賴區間很寬，所以依規則保留最簡單的資金費規則。LSTM 兩種標籤都最弱，資料量太小，這也是有價值的結果。最後一段是 holdout 後補做的檢查：拿掉期中判為 STOP 的兩個特徵，6 組比較裡 5 組 IC 沒有差別，證實它們沒有額外預測力；部署的規則本來就不用這些特徵。");
+  s.addNotes(SCRIPT.en[4]);
 }
 
 // ============ 6. Portfolio experiments
@@ -209,7 +210,7 @@ pres.addSection({ title: "Data, signal and portfolio" });
     { text: "Short only", options: { bold: true, fontSize: 15, color: C.accent2, breakLine: true } },
     { text: `Lost in the 2023–24 alt rally (${s2(D.B.B1_direction.SO.h2_sharpe)}).`, options: { fontSize: 14 } },
   ], { x: 9.7, y: 1.75, w: 2.85, h: 4.5, color: C.text1, margin: 0, valign: "top", isTextBox: true, objectName: "b_text" });
-  s.addNotes("投組實驗一次只改一個因子，順序是方向、幣池、持有、權重，選擇規則是前後兩段淨 Sharpe 都要大於 0，再取最高。橘色是每一步選中的。方向：只做空在 2023–2024 山寨幣上漲時大虧，多空最穩。幣池：前 10 檔每邊 2 檔最好，支持老師刪山寨幣的建議。持有：每天換倉年換手三百多倍、淨 Sharpe 是負的；每週全換最好。權重：前 10 檔都是大幣，反波動沒有幫助。");
+  s.addNotes(SCRIPT.en[5]);
 }
 
 // ============ 7. Costs solved
@@ -225,7 +226,7 @@ pres.addSection({ title: "Data, signal and portfolio" });
   s.addChart(pres.charts.LINE, ser, { x: 5.5, y: 1.6, w: 7.2, h: 4.75, chartColors: [HEX.dk2, HEX.accent5, HEX.accent4, HEX.accent2], lineSize: 2.5, lineDataSymbol: "circle",
     lineDataSymbolSize: 6, showLegend: true, legendPos: "b", showTitle: true, title: "Net Sharpe as costs rise (multiple of the tiered cost)",
     valAxisLabelFormatCode: "0.0", catAxisTitle: "Cost multiple", showCatAxisTitle: true, catAxisTitleFontSize: 11, catAxisTitleColor: "5A5048", ...AX, objectName: "cost_chart" });
-  s.addNotes("期中最大的問題是成本，期末已經解決。年換手從 387 倍降到 55 倍，損益兩平成本從每邊 3.5 bp 提高到 115 bp，實際只付約 8 bp。右圖是成本掃描：成本加到 4 倍，驗證期淨 Sharpe 仍然大於 1；已看過的 2025、2026 兩段在約 3 到 4 倍成本才歸零。所以接下來如果策略失敗，原因不會是成本。");
+  s.addNotes(SCRIPT.en[6]);
 }
 
 // ============ 8. Risk
@@ -243,7 +244,7 @@ pres.addSection({ title: "Data, signal and portfolio" });
   stat(s, 0.85, 4.0, 5.4, `${pc(pv.max_dd)} → ${pc(ov.max_dd)}`, `max drawdown with the risk overlay (20% vol target and a −10%/−15% stop ladder); net Sharpe drops to ${s2(ov.net_sharpe)}, so we report it and do not deploy it.`);
   card(s, 6.8, 3.85, 5.9, 2.2, "F6E7DF");
   stat(s, 7.05, 4.0, 5.4, "−82% in 2 weeks", "The ML challenger was short DOGE in April 2021 (+22%, +70%, +60% in three days). With no intra-week stop, a losing short grows to 3× the book.", C.accent6);
-  s.addNotes("風險全部用投組每天的淨報酬計算，這是老師說的要整體看。v3 對 BTC 的 beta 接近 0，最大回撤 −33%，遠小於等權做多和 BTC 的約 −80%。風險覆蓋可以把回撤降到 −26%，但 Sharpe 也下降，所以只報告不部署。右邊是每週持有的尾部風險：ML 挑戰者在 2021 年 4 月放空 DOGE，DOGE 三天大漲，因為週間沒有停損，兩週虧 82%。這不是資料錯誤，是真實風險。");
+  s.addNotes(SCRIPT.en[7]);
 }
 
 // ============ 9. Headline table
@@ -267,9 +268,9 @@ pres.addSection({ title: "Holdout and diagnosis" });
   ];
   s.addTable(rows, { x: 0.6, y: 1.55, w: 12.1, colW: [2.75, 2.0, 2.0, 2.0, 1.75, 1.6], fontSize: 13, color: "2B2622", border: { type: "solid", color: "D8CFBC", pt: 0.75 },
                      fill: { color: "FFFFFF" }, rowH: 0.42, valign: "middle", margin: 0.06, objectName: "headline_table" });
-  s.addText(`The holdout has 5 weeks and 5 rebalances: the Sharpe CI is about ±10 (v3 ${ci(ph.net_lo, ph.net_hi, s2)}), so read these numbers as description, not proof. A post-holdout feature check added 6 trials: ${D.ablation.dsr_after.n_trials} trials, DSR ${D.ablation.dsr_after.dsr.toFixed(2)}.`,
+  s.addText(`The holdout has 5 weeks and 5 rebalances: the Sharpe CI is about ±10 (v3 ${ci(ph.net_lo, ph.net_hi, s2)}), so read these numbers as description, not proof. DSR: ${D.ablation.dsr_after.dsr.toFixed(2)} with ${D.ablation.dsr_after.n_trials} trials after a later feature check; ${D.dsr_group.val.group.dsr.toFixed(2)} with ${D.dsr_group.counts.group} incl. a teammate's parallel version.`,
             { x: 0.6, y: 6.25, w: 12.1, h: 0.55, fontSize: 13, italic: true, color: C.accent3, margin: 0, isTextBox: true, objectName: "headline_note" });
-  s.addNotes("這是總表。左邊是驗證期，中間是 holdout，右邊是基準：ML 主模型 LightGBM 在同樣交易規則下的結果，和兩個被動基準。v3 部署的就是非 ML 規則，所以主策略等於規則基準。Holdout 淨 Sharpe 1.77、賺 2.4%，同期 BTC 跌 41%、等權做多跌 36%。但訊號：IC 是 −0.004，信賴區間正負 0.21，等於 0。Deflated Sharpe 在 61 次試驗下只有 0.19；holdout 後我們補做特徵消融，試驗變 67 次，DSR 降到 0.17，判定不變。Holdout 只有 5 週，這些數字只能當描述。");
+  s.addNotes(SCRIPT.en[8]);
 }
 
 // ============ 10. Equity
@@ -285,7 +286,7 @@ pres.addSection({ title: "Holdout and diagnosis" });
   const hs = [["v3", "v3"], ["ML", "ml"], ["Equal-weight", "ew"], ["BTC", "btc"]].map(([nmx, k]) => ({ name: nmx, labels: D.hold_dates, values: D.hold[k] }));
   s.addChart(pres.charts.LINE, hs, { x: 8.7, y: 1.55, w: 4.0, h: 4.9, chartColors: [HEX.dk2, HEX.accent2, "8C8C8C", HEX.accent5], lineSize: 2, lineDataSymbol: "none",
     valAxisLabelFormatCode: "0.00", valAxisMinVal: 0.5, catAxisLabelFrequency: 7, showLegend: false, showTitle: true, title: "Holdout only, daily", ...AX, objectName: "hold_chart" });
-  s.addNotes("左圖是扣成本後的權益曲線，對數刻度。v3 在 2021–2024 穩定上升，2025 和 2026 年仍是正的但幅度小很多，Sharpe 約 0.6 到 0.7。橘色的 ML 挑戰者在 2021 年 4 月的 DOGE 事件幾乎歸零。右圖是 holdout 放大：BTC 和等權做多一路下跌約 40%，v3 幾乎持平、最後小賺，這是金額中性多空的效果。");
+  s.addNotes(SCRIPT.en[9]);
 }
 
 // ============ 11. Diagnosis
@@ -318,7 +319,7 @@ pres.addSection({ title: "Holdout and diagnosis" });
     { text: `✗  Validation DSR > 0.5 (${D.dsr["v3|val|ledger"].dsr.toFixed(2)})`, options: { fontSize: 14, breakLine: true, paraSpaceAfter: 6 } },
     { text: "No-Go · outcome: never resolves", options: { bold: true, fontSize: 15, color: C.accent6 } },
   ], { x: 8.35, y: 4.2, w: 4.2, h: 2.5, color: C.text1, margin: 0, valign: "top", isTextBox: true, objectName: "go_text" });
-  s.addNotes("價值在哪裡流失？第一，訊號層：IC 從 0.059 掉到幾乎 0，5 週只有 2 週為正，排序沒有預測力。第二，投組層反而賺：放空資金費最高的 BTC、NEAR，在崩盤中空頭腿每週賺 4.6%，多頭腿虧 4.1%。第三，成本沒問題。第四，推論：61 次試驗下 DSR 只有 0.19，加上事後的特徵消融變 67 次、0.17。下面的圖很重要：驗證期是多頭腿賺錢，2025 以後變成空頭腿賺、多頭腿虧，型態已經改變。事先寫好的三項 Go 規則只過一項，判定 No-Go，結果型態是 never resolves。");
+  s.addNotes(SCRIPT.en[10]);
 }
 
 // ============ 12. Conclusion
@@ -337,7 +338,7 @@ pres.addSection({ title: "Holdout and diagnosis" });
     s.addText(h, { x: x + 0.25, y: 3.8, w: 3.2, h: 0.5, fontSize: 18, bold: true, color: C.background1, margin: 0, isTextBox: true, objectName: `concl_h_${i}` });
     s.addText(b, { x: x + 0.25, y: 4.35, w: 3.2, h: 2.0, fontSize: 15, color: C.background1, margin: 0, valign: "top", isTextBox: true, objectName: `concl_b_${i}` });
   });
-  s.addNotes("結論：期中的成本問題已經解決；老師的五點建議我們都做了比較，答案是少幣、每週、多空、規則就夠，LSTM 最弱。Holdout 只有 5 週，淨 Sharpe 正、但 IC 等於 0，加上多重檢定沒過，所以是 No-Go，型態是無法判斷。我們只提一個下一步：規則完全不改，繼續前瞻驗證 26 週，到 2027 年 6 月只評估一次，並分開報告多頭腿和空頭腿。謝謝大家，歡迎提問。");
+  s.addNotes(SCRIPT.en[11]);
 }
 
 (async () => {

@@ -1,32 +1,31 @@
-"""Export the speaker notes of the final deck as a standalone 逐字稿 (Markdown).
+"""Export the English speaker script of the final deck (same text as the PPTX speaker notes).
 
     python midterm_crowding_reversal/v3/slides/export_script.py
+The Chinese version of the script is in the handout PDF (Group7_ML4T_Final_簡報中文講解.pdf).
 """
+import json
 import re
 import zipfile
 from pathlib import Path
 
-FINAL = Path(__file__).resolve().parents[2] / "report" / "final"
+HERE = Path(__file__).resolve().parent
+FINAL = HERE.parents[2] / "finaldocs"
 DECK = FINAL / "Group7_ML4T_Final_Presentation.pptx"
-OUT = FINAL / "Group7_ML4T_Final_Presentation_逐字稿.md"
-
-
-def texts(xml: str) -> list[str]:
-    return [re.sub(r"<[^>]+>", "", p).replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", '"').replace("&apos;", "'")
-            for p in re.findall(r"<a:p>.*?</a:p>", xml, flags=re.S)]
+OUT = FINAL / "Group7_ML4T_Final_Presentation_Script_EN.md"
 
 
 def main():
+    en = json.loads((HERE / "script.json").read_text(encoding="utf-8"))["en"]
     z = zipfile.ZipFile(DECK)
-    n = len([f for f in z.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", f)])
-    lines = ["# Group 7 期末簡報逐字稿", "", "10 分鐘報告，共 12 頁，每頁約 50 秒。內容和 PPTX 每頁的講者備註相同。", ""]
-    for i in range(1, n + 1):
-        slide = [t for t in texts(z.read(f"ppt/slides/slide{i}.xml").decode()) if t.strip()]
-        title = next((t for t in slide[1:3] if len(t) > 12), slide[0] if slide else "")
-        rel = z.read(f"ppt/slides/_rels/slide{i}.xml.rels").decode()
-        m = re.search(r'Target="\.\./notesSlides/(notesSlide\d+\.xml)"', rel)
-        notes = " ".join(t for t in texts(z.read(f"ppt/notesSlides/{m.group(1)}").decode()) if t.strip() and not t.strip().isdigit()) if m else ""
-        lines += [f"## 第 {i} 頁：{title}", "", notes, ""]
+    lines = ["# Group 7 final presentation: speaker script", "",
+             "10 minutes, 12 slides, about 50 seconds per slide. Same text as the speaker notes in the PPTX.", ""]
+    for i, text in enumerate(en, 1):
+        xml = z.read(f"ppt/slides/slide{i}.xml").decode()
+        runs = ["".join(re.findall(r"<a:t>([^<]*)</a:t>", p)) for p in re.findall(r"<a:p>.*?</a:p>", xml, flags=re.S)]
+        runs = [r.replace("&amp;", "&") for r in runs if r.strip()]
+        title = next((r for r in runs[1:3] if len(r) > 12), runs[0])
+        words = len(text.split())
+        lines += [f"## Slide {i}: {title}", "", text, "", f"*{words} words, about {round(words / 150 * 60)} seconds*", ""]
     OUT.write_text("\n".join(lines), encoding="utf-8")
     print(OUT)
 
