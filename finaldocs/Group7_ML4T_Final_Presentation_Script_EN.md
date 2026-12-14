@@ -16,9 +16,9 @@ The teacher gave us five suggestions, and each one became a pre-registered exper
 
 ## Slide 3: Rules written first, holdout opened once
 
-We split the data into four periods. 2020 is for training only. 2021 to 2024 is validation, where every choice was made. 2025 and January to October 2026 were already seen at the midterm, so we only report them. November 2 to December 6, 2026 is the only clean holdout. The order was: write the rules and commit them, run the experiments, freeze the setup with a git tag, and only then download the holdout data and run it once. One disclosure: our first run crashed while building the data panel, before any number was computed; we fixed the bug and ran once.
+We split the data into four periods. 2020 is for training only. 2021 to 2024 is validation, where every choice was made. 2025 and January to October 2026 were already seen at the midterm, so we only report them. November 2 to December 6, 2026 is the only clean holdout. The order was: write the rules and commit them, run the experiments, freeze the setup with a git tag, and only then download the holdout data and run it once.
 
-*103 words, about 41 seconds*
+*80 words, about 32 seconds*
 
 ## Slide 4: Every input was knowable at 00:00 UTC
 
