@@ -46,9 +46,9 @@ Costs were our main midterm problem, and they are now solved. Annual turnover fe
 
 ## Slide 8: Market-neutral, but weekly holding has a tail risk
 
-All risk numbers are computed on the daily returns of the whole portfolio, as the teacher asked. The strategy's beta to Bitcoin is close to zero, and its maximum drawdown is minus 33 percent, against about minus 80 percent for the passive benchmarks. A volatility target with a drawdown stop cuts the drawdown to minus 26 percent but also lowers the Sharpe ratio, so we report it and do not deploy it. On the right is the tail risk of weekly holding: in April 2021 the ML challenger was short Dogecoin when it rallied for three days, and with no stop during the week it lost 82 percent in two weeks. That is real, not a data error.
+All risk numbers are computed on the daily returns of the whole portfolio. The strategy's beta to Bitcoin is close to zero, and its maximum drawdown is minus 33 percent, against about minus 80 percent for the passive benchmarks. A volatility target with a drawdown stop cuts the drawdown to minus 26 percent but also lowers the Sharpe ratio, so we report it and do not deploy it. On the right is the tail risk of weekly holding: in April 2021 the ML challenger was short Dogecoin when it rallied for three days, and with no stop during the week it lost 82 percent in two weeks. That is real, not a data error.
 
-*118 words, about 47 seconds*
+*114 words, about 46 seconds*
 
 ## Slide 9: Positive P&L, but the signal is not confirmed
 
