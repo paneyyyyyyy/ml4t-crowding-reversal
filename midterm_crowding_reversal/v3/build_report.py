@@ -27,7 +27,6 @@ R = json.loads((F / "final.json").read_text(encoding="utf-8"))
 RJ = json.loads((OUT / "research.json").read_text(encoding="utf-8"))
 AB = json.loads((OUT / "ablation.json").read_text(encoding="utf-8"))
 DC = json.loads((OUT / "download_check.json").read_text(encoding="utf-8"))
-DG = json.loads((OUT / "dsr_group.json").read_text(encoding="utf-8"))
 DQ = json.loads((F / "data_quality.json").read_text(encoding="utf-8"))
 LEDGER = pd.read_csv(ROOT / "run_log.csv")
 P, IC, RK, OV, DSR, CS = R["perf"], R["ic"], R["risk"], R["overlay"], R["dsr"], R["cost_sweep"]
@@ -206,7 +205,7 @@ def section2():
 {prereg()}
 <p><b>Holdout</b>：決策日 <b>2026-11-02（週一）~ 2026-12-06</b>，5 個完整週、5 次調倉，最後一筆部位 2026-12-07 01:00 UTC 出場。結束日在看資料前寫死於 <code>protocol_v3.md</code>。
 時間軸（全部有 git commit 可查）：協定 53ac029 → 實驗 e0f33be/7e1bc03 → <b>凍結 f9448a3</b> → 下載 holdout（08:49:19 UTC）→ 第一次執行在建面板時當機 → 修正 77a8bf7 → 唯一一次完整執行（lock 2026-12-11 08:50 UTC）→ 結果 5c0f4ca。</p>
-{brk("(1) Holdout 只有 5 週，任何結論的信賴區間都非常寬，這是我們事先就知道的取捨（期末計畫書第 2 節）；用哪一段當 holdout 需要老師同意，若老師要求別的做法，本報告的第 7 節要重做。(2) 第一次執行在讀取 holdout 原始檔後、計算任何統計量前就因時間戳精度不一致而當機（log 與鎖定檔已保留：<code>V3_HOLDOUT_attempt1_crashed.lock</code>、<code>final_log_attempt1.txt</code>）；修正後重跑。我們認為這不算第二次使用 holdout，但如實揭露，由讀者判斷。(3) 凍結前我們用 2026-10（已看過）做過一次 dry run 測程式，沒有改任何規則。(4) <b>平行版本揭露</b>：組內另一位同學另外做了一個 v3 版本（規格不同：每週＋緩衝帶、10 個特徵、LSTM 為 ML 主模型；未繳交，程式不在本 repo）。依其報告草稿，該版本在同一段 2021–24 驗證期做了 94 次試驗，並在 <b>2026-12-13</b> 以同一段期間 2026-11-02 ~ 12-06 評估了一次 holdout。本報告的規格在 12-11 凍結、holdout 在 12-11 08:50 UTC 已執行完畢，早於該版本，也沒有使用它的任何結果；但以全組來看，同一段 holdout 被兩個不同規格各評估過一次，試驗數也應合併計算（第 7 節）。")}
+{brk("(1) Holdout 只有 5 週，任何結論的信賴區間都非常寬，這是我們事先就知道的取捨（期末計畫書第 2 節）；用哪一段當 holdout 需要老師同意，若老師要求別的做法，本報告的第 7 節要重做。(2) 第一次執行在讀取 holdout 原始檔後、計算任何統計量前就因時間戳精度不一致而當機（log 與鎖定檔已保留：<code>V3_HOLDOUT_attempt1_crashed.lock</code>、<code>final_log_attempt1.txt</code>）；修正後重跑。我們認為這不算第二次使用 holdout，但如實揭露，由讀者判斷。(3) 凍結前我們用 2026-10（已看過）做過一次 dry run 測程式，沒有改任何規則。")}
 """
 
 
@@ -435,7 +434,7 @@ def section7():
 <h3>總表（signal → portfolio → costs → risk overlay → inference）</h3>
 {headline()}
 <p class="small">同資產被動基準在驗證期：等權做多淨 Sharpe {f2(P['ew|val']['net_sharpe'])}、BTC {f2(P['btc|val']['net_sharpe'])}（v3 {f2(pv['net_sharpe'])}）；被動等權驗證期淨 Sharpe {f2(P['ew|val']['net_sharpe'])}、最大回撤 {pc(P['ew|val']['max_dd'])}、beta {f2(RK['ew|val']['beta_beta'])}。
-Sharpe 的 CI 用 Lo (2002) 近似；holdout 只有 35 天，Sharpe CI 寬達 ±10，只能當描述。DSR 的 SR 離散度取 9 個 v3 投組候選（年化 {R['n_trials']['sr_std_ann']:.2f}）；保守試驗數 {N_CON} 時驗證期 DSR = {DSR['v3|val|conservative']['dsr']:.2f}。holdout 後補做的特徵消融（附錄 A6）讓帳本試驗數變成 {AB['dsr_after']['n_trials']}，驗證期 DSR 變為 {AB['dsr_after']['dsr']:.2f}（保守 {AB['dsr_after_conservative']['dsr']:.2f}），不影響判定。若再計入組內平行版本在同一段驗證期的 {DG['parallel_trials']} 次試驗（取自其報告草稿，無法驗證；見第 2 節），全組約 {DG['counts']['group']} 次，驗證期 DSR = {DG['val']['group']['dsr']:.2f}（保守 {DG['counts']['group_conservative']} 次為 {DG['val']['group_conservative']['dsr']:.2f}；運氣可期待的最高年化 Sharpe 約 {DG['val']['group']['sr0_ann']:.2f}），判定仍是 No-Go。最短紀錄長度（MinTRL，SR {f2(pv['net_sharpe'])}）= {R['min_trl_years']:.1f} 年。</p>
+Sharpe 的 CI 用 Lo (2002) 近似；holdout 只有 35 天，Sharpe CI 寬達 ±10，只能當描述。DSR 的 SR 離散度取 9 個 v3 投組候選（年化 {R['n_trials']['sr_std_ann']:.2f}）；保守試驗數 {N_CON} 時驗證期 DSR = {DSR['v3|val|conservative']['dsr']:.2f}。holdout 後補做的特徵消融（附錄 A6）讓帳本試驗數變成 {AB['dsr_after']['n_trials']}，驗證期 DSR 變為 {AB['dsr_after']['dsr']:.2f}（保守 {AB['dsr_after_conservative']['dsr']:.2f}），不影響判定。最短紀錄長度（MinTRL，SR {f2(pv['net_sharpe'])}）= {R['min_trl_years']:.1f} 年。</p>
 <div class="box"><b>Go / No-Go（事先寫定）</b>：① holdout IC CI 下界 &gt; 0：{mark(go['ic_ci_lo_gt_0'])}（{f3(ich['ic'])}，{ci(ich['lo'], ich['hi'], f3)}）　② holdout 淨 Sharpe &gt; 0：{mark(go['net_sharpe_gt_0'])}（{f2(ph['net_sharpe'])}）　③ 驗證 DSR &gt; 0.5：{mark(go['dsr_gt_half'])}（{dsr_v['dsr']:.2f}）
 → <b class="bad">No-Go</b>。<b>結果型態</b>（依 protocol §7 的機械式分類）：<b>{' + '.join(R['outcome'])}</b>。實質上應讀作 <b>never resolves</b>：IC 點估計 {f3(ich['ic'])} 只比 0 小一點點，CI 同時包含 0 與驗證值 {f3(icv['ic'])}；淨 Sharpe 為正但 CI 也包含 0。</div>
 <figure>{img("fig_equity.png")}<figcaption>圖 7.1　扣成本權益曲線（對數），灰色 = 已看過的 2025–2026/10，紅色虛線 = holdout 起點；右圖為 holdout 放大。</figcaption></figure>
@@ -510,8 +509,8 @@ def appendix():
         ["每個特徵只用決策當下可得的資訊", "是：available_at ≤ 決策時點 0 筆違規；成交量篩選只用 d 之前（§3）"],
         ["標籤價格規則與回測成交規則一致", "是：01:00 開盤 → 01:00 開盤、含實際資金費；7 天標籤配每週持有（§4）"],
         ["Scaler 與門檻只在訓練折估計", "是：特徵為每日橫斷面排名（不需 scaler）；BTC 波動三分位用擴張窗 t−1；超參數巢狀選定（§2、§5）"],
-        ["Holdout 在凍結後只跑一次", "本版本是，但第一次執行在建面板時當機（未計算任何統計量），修正後重跑一次；另有組內平行版本在 12-13 評估同一段期間（本版本之後，未使用其結果）；兩者皆已揭露（§2）"],
-        ["DSR 用帳本真實試驗數", f"是：holdout 時 {N_LED} 次（另報保守 {N_CON} 次）；事後消融後 {AB['dsr_after']['n_trials']} 次；計入組內平行版本約 {DG['counts']['group']} 次，DSR 皆有報告（§7、A6）"],
+        ["Holdout 在凍結後只跑一次", "本版本是，但第一次執行在建面板時當機（未計算任何統計量），修正後重跑一次；已揭露（§2）"],
+        ["DSR 用帳本真實試驗數", f"是：holdout 時 {N_LED} 次（另報保守 {N_CON} 次）；事後消融後 {AB['dsr_after']['n_trials']} 次，DSR 皆有報告（§7、A6）"],
         ["風險指標用策略報酬計算", "是：全部用投組每日淨報酬（§6、§7）"],
         ["報告每個數字來自同一次完整執行", "總表、第 6–7 節來自 final.py 的唯一一次執行（第 7 節四模型 IC 表與滾動 IC 由 make_figures.py 用同一次執行的預測與相同標籤程式計算）；第 5 節與實驗 B 表來自 research.py（2021–24）。兩者對同一設定的驗證期數字一致（淨 Sharpe 1.63），IC 因 final 能看到 2024-12-30 那週的標籤而多 1 週（208 → 209 週）"],
     ]

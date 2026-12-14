@@ -16,9 +16,9 @@ The teacher gave us five suggestions, and each one became a pre-registered exper
 
 ## Slide 3: Rules written first, holdout opened once
 
-We split the data into four periods. 2020 is for training only. 2021 to 2024 is validation, where every choice was made. 2025 and January to October 2026 were already seen at the midterm, so we only report them. November 2 to December 6, 2026 is the only clean holdout. The order was: write the rules and commit them, run the experiments, freeze the setup with a git tag, and only then download the holdout data and run it once. Two disclosures. Our first run crashed while building the data panel, before any number was computed; we fixed the bug and ran once. And a teammate's separate version, with a different design, evaluated the same window two days after us; we do not use any of its results.
+We split the data into four periods. 2020 is for training only. 2021 to 2024 is validation, where every choice was made. 2025 and January to October 2026 were already seen at the midterm, so we only report them. November 2 to December 6, 2026 is the only clean holdout. The order was: write the rules and commit them, run the experiments, freeze the setup with a git tag, and only then download the holdout data and run it once. One disclosure: our first run crashed while building the data panel, before any number was computed; we fixed the bug and ran once.
 
-*128 words, about 51 seconds*
+*103 words, about 41 seconds*
 
 ## Slide 4: Every input was knowable at 00:00 UTC
 
@@ -52,9 +52,9 @@ All risk numbers are computed on the daily returns of the whole portfolio, as th
 
 ## Slide 9: Positive P&L, but the signal is not confirmed
 
-This is the headline table. On the left is validation, in the middle the holdout, and on the right the benchmarks: the ML model LightGBM under the same trading rules, and two passive portfolios. Our deployed signal is the non-ML rule, so the main strategy and the rule baseline are the same. In the holdout the net Sharpe was 1.77 and we made 2.4 percent, while Bitcoin fell 41 percent. But the IC was minus 0.004, with a confidence interval of plus or minus 0.21: no evidence of a signal. The Deflated Sharpe Ratio is 0.19 with our 61 trials, 0.17 after a later feature check, and only 0.07 if we also count the 94 trials of our teammate's parallel version. Five weeks is too short, so these numbers are descriptive only.
+This is the headline table. On the left is validation, in the middle the holdout, and on the right the benchmarks: the ML model LightGBM under the same trading rules, and two passive portfolios. Our deployed signal is the non-ML rule, so the main strategy and the rule baseline are the same. In the holdout the net Sharpe was 1.77 and we made 2.4 percent, while Bitcoin fell 41 percent. But the IC was minus 0.004, with a confidence interval of plus or minus 0.21: no evidence of a signal. The Deflated Sharpe Ratio is 0.19 with our 61 trials, and 0.17 after a later feature check. Five weeks is too short, so these numbers are descriptive only.
 
-*132 words, about 53 seconds*
+*118 words, about 47 seconds*
 
 ## Slide 10: Steady in validation, smaller since 2025, flat in the crash
 

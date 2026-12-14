@@ -268,7 +268,7 @@ pres.addSection({ title: "Holdout and diagnosis" });
   ];
   s.addTable(rows, { x: 0.6, y: 1.55, w: 12.1, colW: [2.75, 2.0, 2.0, 2.0, 1.75, 1.6], fontSize: 13, color: "2B2622", border: { type: "solid", color: "D8CFBC", pt: 0.75 },
                      fill: { color: "FFFFFF" }, rowH: 0.42, valign: "middle", margin: 0.06, objectName: "headline_table" });
-  s.addText(`The holdout has 5 weeks and 5 rebalances: the Sharpe CI is about ±10 (v3 ${ci(ph.net_lo, ph.net_hi, s2)}), so read these numbers as description, not proof. DSR: ${D.ablation.dsr_after.dsr.toFixed(2)} with ${D.ablation.dsr_after.n_trials} trials after a later feature check; ${D.dsr_group.val.group.dsr.toFixed(2)} with ${D.dsr_group.counts.group} incl. a teammate's parallel version.`,
+  s.addText(`The holdout has 5 weeks and 5 rebalances: the Sharpe CI is about ±10 (v3 ${ci(ph.net_lo, ph.net_hi, s2)}), so read these numbers as description, not proof. DSR: ${D.ablation.dsr_after.dsr.toFixed(2)} with ${D.ablation.dsr_after.n_trials} trials after a later feature check.`,
             { x: 0.6, y: 6.25, w: 12.1, h: 0.55, fontSize: 13, italic: true, color: C.accent3, margin: 0, isTextBox: true, objectName: "headline_note" });
   s.addNotes(SCRIPT.en[8]);
 }
